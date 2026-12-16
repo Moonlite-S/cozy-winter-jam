@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b3luf8abdm7ar"]
+
+[ext_resource type="Texture2D" uid="uid://br8mtrvdp0qvy" path="res://Assets/Sprits/screenshot_20261215_204950-region.png" id="1_j5vij"]
+[ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/Spirit.cs" id="1_p8pma"]
+
+[node name="Spoke" type="Control" unique_id=1115667440]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_p8pma")
+type = 4
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1287558684]
+layout_mode = 0
+offset_right = 115.0
+offset_bottom = 325.0
+texture_normal = ExtResource("1_j5vij")

@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://xmiys30l1fwq"]
+
+[ext_resource type="Texture2D" uid="uid://b5bo8gc7tdtwk" path="res://Assets/PlaceHolderMan_IdleV2.png" id="1_vfeov"]
+[ext_resource type="Texture2D" uid="uid://diuwkjellihue" path="res://GhostV2.png" id="2_sfvmy"]
+[ext_resource type="PackedScene" uid="uid://ccli361h24rgs" path="res://Spirits/Bum.tscn" id="3_ppmsa"]
+[ext_resource type="Script" uid="uid://dxasnxri1qgg5" path="res://Code/GameManager.cs" id="4_bdro6"]
+[ext_resource type="PackedScene" uid="uid://cf0vaf2ms3pgt" path="res://Spirits/SpiritTemplate.tscn" id="5_bdro6"]
+[ext_resource type="PackedScene" uid="uid://dspfwexhjtbda" path="res://Spirits/GhostLoyal.tscn" id="5_y4dxj"]
+[ext_resource type="PackedScene" uid="uid://pcm5fc4sl0yi" path="res://Spirits/Juso.tscn" id="6_e4oet"]
+[ext_resource type="PackedScene" uid="uid://b3luf8abdm7ar" path="res://Spirits/Spoke.tscn" id="7_kqbor"]
+[ext_resource type="Script" uid="uid://dwpn6mp2q54g8" path="res://Code/Customer.cs" id="8_y4dxj"]
+[ext_resource type="Script" uid="uid://b3amilf2vyfd7" path="res://Ghost.cs" id="9_e4oet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sfvmy"]
+atlas = ExtResource("1_vfeov")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1h0e5"]
+atlas = ExtResource("1_vfeov")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fslth"]
+atlas = ExtResource("1_vfeov")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdro6"]
+atlas = ExtResource("1_vfeov")
+region = Rect2(48, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scpsf"]
+atlas = ExtResource("1_vfeov")
+region = Rect2(64, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppmsa"]
+atlas = ExtResource("1_vfeov")
+region = Rect2(80, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_og5wd"]
+atlas = ExtResource("1_vfeov")
+region = Rect2(96, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_41f5n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sfvmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1h0e5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fslth")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdro6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scpsf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppmsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_og5wd")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 7.0
+}]
+
+[node name="Prototype" type="Node2D" unique_id=562749288]
+
+[node name="Player" type="Node2D" parent="." unique_id=85117645]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=234853453]
+texture_filter = 1
+position = Vector2(206.00003, 327)
+scale = Vector2(13.625, 13.625)
+sprite_frames = SubResource("SpriteFrames_41f5n")
+animation = &"Idle"
+frame_progress = 0.03469754
+
+[node name="BG Stuff" type="Node" parent="." unique_id=636615501]
+
+[node name="Background" type="ColorRect" parent="BG Stuff" unique_id=37854226]
+z_index = -3
+offset_top = -3.0517578e-05
+offset_right = 1153.0
+offset_bottom = 647.0
+mouse_filter = 2
+color = Color(0.1738737, 0.28370792, 0.3370775, 1)
+
+[node name="Shelf2" type="ColorRect" parent="BG Stuff" unique_id=1775704516]
+z_index = -1
+offset_left = -6.0
+offset_top = 325.0
+offset_right = 1160.0
+offset_bottom = 351.0
+mouse_filter = 2
+color = Color(0.17716506, 0.09308847, 0.011578911, 1)
+
+[node name="Shelf" type="ColorRect" parent="BG Stuff" unique_id=1710425581]
+z_index = -1
+offset_left = -5.0
+offset_top = 139.0
+offset_right = 1161.0
+offset_bottom = 165.0
+mouse_filter = 2
+color = Color(0.17716506, 0.09308847, 0.011578911, 1)
+
+[node name="Counter" type="ColorRect" parent="BG Stuff" unique_id=931111074]
+z_index = 1
+offset_left = -3.0
+offset_top = 439.0
+offset_right = 1154.0
+offset_bottom = 651.0
+mouse_filter = 2
+color = Color(0.17716506, 0.09308847, 0.011578911, 1)
+
+[node name="Game Manager" type="Control" parent="." unique_id=756667588]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_bdro6")
+StartTime = 20.0
+
+[node name="Spirits" type="Control" parent="Game Manager" unique_id=1180415675]
+anchors_preset = 0
+
+[node name="Hot Cocoa" parent="Game Manager/Spirits" unique_id=1787104461 instance=ExtResource("5_bdro6")]
+layout_mode = 0
+offset_left = 831.0
+offset_top = 91.0
+offset_right = 871.0
+offset_bottom = 131.0
+scale = Vector2(0.5, 0.5)
+
+[node name="Spirit" parent="Game Manager/Spirits" unique_id=1766565890 instance=ExtResource("6_e4oet")]
+layout_mode = 0
+offset_left = 527.0
+offset_top = -9.0
+offset_right = 527.0
+offset_bottom = -9.0
+scale = Vector2(0.5, 0.5)
+
+[node name="GhostLoyal" parent="Game Manager/Spirits" unique_id=1068919389 instance=ExtResource("5_y4dxj")]
+layout_mode = 0
+offset_left = 627.0
+offset_top = 32.0
+offset_right = 627.0
+offset_bottom = 32.0
+scale = Vector2(0.5, 0.5)
+
+[node name="Bum" parent="Game Manager/Spirits" unique_id=1794273708 instance=ExtResource("3_ppmsa")]
+layout_mode = 0
+offset_left = 446.0
+offset_top = -44.0
+offset_right = 446.0
+offset_bottom = -44.0
+scale = Vector2(0.5, 0.5)
+
+[node name="Spoke" parent="Game Manager/Spirits" unique_id=1115667440 instance=ExtResource("7_kqbor")]
+layout_mode = 0
+offset_left = 377.0
+offset_top = -24.0
+offset_right = 377.0
+offset_bottom = -24.0
+scale = Vector2(0.5, 0.5)
+
+[node name="Timer" type="Timer" parent="Game Manager" unique_id=353613963]
+
+[node name="Timer UI" type="Label" parent="Game Manager" unique_id=517950898]
+z_index = 2
+layout_mode = 0
+offset_left = 9.0
+offset_top = 501.0
+offset_right = 599.0
+offset_bottom = 548.0
+resize_font_to_fit = true
+
+[node name="Customer Patience" type="Label" parent="Game Manager/Timer UI" unique_id=491503832]
+z_index = 2
+layout_mode = 0
+offset_left = -2.0
+offset_top = -39.0
+offset_right = 318.0
+offset_bottom = -2.0
+text = "Customer Patience:"
+resize_font_to_fit = true
+
+[node name="Customer" type="Node" parent="Game Manager" unique_id=721454499]
+script = ExtResource("8_y4dxj")
+
+[node name="Ghost" type="Node2D" parent="Game Manager/Customer" unique_id=22369318]
+position = Vector2(880.00006, 464.00003)
+scale = Vector2(1.7125, 1.7125)
+script = ExtResource("9_e4oet")
+
+[node name="GhostV2" type="Sprite2D" parent="Game Manager/Customer/Ghost" unique_id=643843276]
+z_index = 2
+texture_filter = 1
+position = Vector2(-5.839452, -6.4233756)
+texture = ExtResource("2_sfvmy")

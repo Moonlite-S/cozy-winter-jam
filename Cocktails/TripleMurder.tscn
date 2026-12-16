@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cp7b42fnjrmox"]
+
+[ext_resource type="Texture2D" uid="uid://8r0jqqooje3e" path="res://Assets/Cocktails/screenshot_20261215_201341-region.png" id="1_hyb1d"]
+
+[node name="Spirit" type="Node2D" unique_id=1285727141]
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1287558684]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_hyb1d")
