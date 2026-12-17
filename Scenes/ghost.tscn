@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b7kw6mcumtxyd"]
 
 [ext_resource type="Script" uid="uid://b3amilf2vyfd7" path="res://Ghost.cs" id="1_6attn"]
+[ext_resource type="Texture2D" uid="uid://blreisednr48g" path="res://Assets/Cocktails/screenshot_20261215_201405-region.png" id="2_e3r4w"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e3r4w"]
 load_path = "res://.godot/imported/GhostV2.png-dbd333fd22d89756e1738dee115f0423.ctex"
@@ -63,6 +64,9 @@ _data = {
 &"RESET": SubResource("Animation_e3r4w")
 }
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_e3r4w"]
+size = Vector2(50, 50)
+
 [node name="Ghost" type="Node2D" unique_id=1936965729 node_paths=PackedStringArray("sprite")]
 scale = Vector2(1.227, 1.227)
 script = ExtResource("1_6attn")
@@ -78,3 +82,42 @@ offset = Vector2(0, -50)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=628348618]
 libraries/ = SubResource("AnimationLibrary_108wt")
 autoplay = &"GhostIdle"
+
+[node name="CustomerOrder" type="Control" parent="." unique_id=497215355]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -79.869606
+offset_top = -449.87775
+offset_right = 206.19397
+offset_bottom = -217.60388
+
+[node name="Label" type="Label" parent="CustomerOrder" unique_id=1189768323]
+z_index = 2
+layout_mode = 0
+offset_left = 110.83945
+offset_top = 13.039917
+offset_right = 164.83945
+offset_bottom = 62.039917
+text = "Wants:
+"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CustomerOrder" unique_id=1982853299]
+modulate = Color(1, 1, 1, 0.21960784)
+texture_filter = 1
+layout_mode = 0
+offset_right = 285.2486
+offset_bottom = 233.08882
+texture = SubResource("PlaceholderTexture2D_e3r4w")
+
+[node name="CenterContainer" type="HFlowContainer" parent="CustomerOrder" unique_id=1459606648]
+layout_mode = 0
+offset_left = -0.81500244
+offset_top = 58.679657
+offset_right = 286.06357
+offset_bottom = 233.90384
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CustomerOrder/CenterContainer" unique_id=1479128211]
+layout_mode = 2
+texture = ExtResource("2_e3r4w")
