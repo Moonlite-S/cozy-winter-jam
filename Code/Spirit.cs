@@ -5,15 +5,15 @@ public partial class Spirit : Control
     [Export]
     public Drink.Spirit type { get; private set; }
 
+    [Export]
+    public TextureButton Button { get; private set; }
+
     [Signal]
     public delegate void ClickedEventHandler(Drink.Spirit spr);
-
-    private TextureButton Button { get; set; }
 
     // called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
-        Button = GetNode<TextureButton>("TextureButton");
         _CreateMask(Button);
 
         // Button.MouseEntered += () => GD.Print($"Entered {Name}");

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://b7kw6mcumtxyd"]
+
+[ext_resource type="Script" uid="uid://b3amilf2vyfd7" path="res://Ghost.cs" id="1_6attn"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e3r4w"]
+load_path = "res://.godot/imported/GhostV2.png-dbd333fd22d89756e1738dee115f0423.ctex"
+
+[sub_resource type="Animation" id="Animation_3mxmt"]
+resource_name = "GhostIdle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GhostV2:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(1, 2, 3),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0.33333334, 0, 0, -0.5, 0, 0, 0),
+"times": PackedFloat32Array(0, 1, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GhostV2:offset:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(1, 3, 3),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -15, -0.16666667, 0, 0.33333334, 0, 0, -0.5, 0, 0, 0),
+"times": PackedFloat32Array(0, 1, 2)
+}
+
+[sub_resource type="Animation" id="Animation_e3r4w"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GhostV2:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GhostV2:offset:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-50, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_108wt"]
+_data = {
+&"GhostIdle": SubResource("Animation_3mxmt"),
+&"RESET": SubResource("Animation_e3r4w")
+}
+
+[node name="Ghost" type="Node2D" unique_id=1936965729 node_paths=PackedStringArray("sprite")]
+scale = Vector2(1.227, 1.227)
+script = ExtResource("1_6attn")
+sprite = NodePath("GhostV2")
+
+[node name="GhostV2" type="Sprite2D" parent="." unique_id=28352404]
+z_index = 2
+texture_filter = 1
+position = Vector2(-5.839452, -6.4233756)
+texture = SubResource("CompressedTexture2D_e3r4w")
+offset = Vector2(0, -50)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=628348618]
+libraries/ = SubResource("AnimationLibrary_108wt")
+autoplay = &"GhostIdle"

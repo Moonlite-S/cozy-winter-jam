@@ -3,11 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://b3lvpfwhrhpi3" path="res://Assets/Sprits/Coffee_Mug.png" id="1_ojxa8"]
 [ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/Spirit.cs" id="1_poj1j"]
 
-[node name="Cocoa" type="Control" unique_id=1656214561]
+[node name="Cocoa" type="Control" unique_id=1656214561 node_paths=PackedStringArray("Button")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_poj1j")
 type = 1
+Button = NodePath("TextureButton")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1287558684]
 layout_mode = 0

@@ -3,10 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://bed1tp7qixr84" path="res://Assets/Sprits/screenshot_20261215_205001-region.png" id="1_ewalr"]
 [ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/Spirit.cs" id="1_ol7kl"]
 
-[node name="Bum" type="Control" unique_id=1794273708]
+[node name="Bum" type="Control" unique_id=1794273708 node_paths=PackedStringArray("Button")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_ol7kl")
+Button = NodePath("TextureButton")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1287558684]
 layout_mode = 0
