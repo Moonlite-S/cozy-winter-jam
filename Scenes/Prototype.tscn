@@ -142,7 +142,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_0olxm")
-StartTime = 5.0
+StartTime = 180.0
 MixButton = NodePath("Mix Button/TextureRect")
 MainNode = NodePath("..")
 MixButtonUI = NodePath("Mix Button")
@@ -268,6 +268,7 @@ offset_bottom = 23.0
 
 [node name="Customer" type="Node" parent="Game Manager" unique_id=721454499 node_paths=PackedStringArray("meter")]
 script = ExtResource("8_tiqg5")
+DefaultPatience = 30
 CustomerNode = ExtResource("9_xixg1")
 PositionX = 890
 PositionY = 561

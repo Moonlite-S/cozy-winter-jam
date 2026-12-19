@@ -29,6 +29,9 @@ public partial class GameManager : Control
     [Export]
     public Customer Customer { get; set; }
 
+    // [Export]
+    // public UITexture { get; set; }
+
     [Export]
     public int Money { get; set; } = 0;
 
@@ -140,14 +143,22 @@ public partial class GameManager : Control
     {
         var BG = new ColorRect();
         BG.Color = Colors.Black;
+        BG.Size = new Vector2(2000f, 1000f);
         BG.ZIndex = 50;
 
         var MoneyEarned = new Label();
-        MoneyEarned.Text = $"You earned: {Money} Gold!\nNot enough to pay your debts! Play again?";
+        MoneyEarned.Text =
+            $"You earned: {Money} Gold!\nNot enough to pay your debts unfortunately! Play again?";
+        MoneyEarned.Position = new Vector2(350f, 200f);
+        MoneyEarned.HorizontalAlignment = HorizontalAlignment.Center;
+        MoneyEarned.ZIndex = 51;
 
-        var ResetButton = new TextureButton();
-        ResetButton.TextureNormal = new PlaceholderTexture2D();
+        var ResetButton = new Button();
+        ResetButton.Text = "Play Again";
         ResetButton.Size = new Vector2(200f, 100f);
+        ResetButton.Position = new Vector2(450f, 300f);
+        ResetButton.ZIndex = 51;
+        ResetButton.Pressed += () => GetTree().ReloadCurrentScene();
 
         MainNode.AddChild(BG);
         MainNode.AddChild(MoneyEarned);
