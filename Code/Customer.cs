@@ -21,16 +21,27 @@ public partial class Customer : Node
     [Export]
     public int DefaultPatience { get; set; } = 100;
 
+    [Export]
+    public PackedScene CustomerNode { get; set; }
+
+    [Export]
+    public int PositionX { get; set; }
+
+    [Export]
+    public int PositionY { get; set; }
+
     public int GhostCurrentPatience { get; set; }
 
     [Signal]
-    public delegate void OutOfTimeEventHandler();
+    public delegate void OutOfTimeEventHandler(Customer cust);
 
     [Signal]
     public delegate void DrinkDeliveredEventHandler();
 
     [Export]
     public Label meter { get; set; }
+
+    public Ghost CurrentCustomer { get; set; }
 
     private Timer timer { get; set; }
     private int maxMoneyOffered { get; set; }
@@ -40,15 +51,13 @@ public partial class Customer : Node
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
-        var random = new RandomNumberGenerator();
-
         GhostCurrentPatience = DefaultPatience;
         timer = GetNode<Timer>("TimerCustomer");
-        maxMoneyOffered = random.RandiRange(150, 200);
+
+        if (CurrentCustomer == null)
+            CreateCustomer();
 
         timer.OneShot = true;
-        timer.Timeout += OnTimeout;
-        timer.Start(DefaultPatience);
     }
 
     // Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -57,11 +66,35 @@ public partial class Customer : Node
         DrawProgress(meter);
     }
 
+    public void CreateCustomer()
+    {
+        CurrentCustomer = CustomerNode.Instantiate<Ghost>();
+        CurrentCustomer.Position = new Vector2(PositionX, PositionY);
+        OnCustomerSpawn();
+
+        AddChild(CurrentCustomer);
+    }
+
+    public void CustomerLeave()
+    {
+        GD.Print("leaving");
+        timer.Timeout -= OnTimeout;
+        CurrentCustomer.QueueFree();
+    }
+
+    private void OnCustomerSpawn()
+    {
+        var random = new RandomNumberGenerator();
+        maxMoneyOffered = random.RandiRange(150, 200);
+        timer.Timeout += OnTimeout;
+        timer.Start(DefaultPatience);
+    }
+
     private void OnTimeout()
     {
-        timer.Timeout -= OnTimeout;
+        CustomerLeave();
 
-        EmitSignal(SignalName.OutOfTime);
+        EmitSignal(SignalName.OutOfTime, this);
     }
 
     private void OnDrinkDelivered()

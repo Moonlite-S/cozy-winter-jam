@@ -38,6 +38,7 @@ public partial class RecipeData : Resource
     /// While the signature has a specific layout, each of them
     /// are checked against all slots (since the slots themselves can be of any category)
     ///
+    ///
     public (string recipe_name, bool result) VerifyRecipe(List<Item> items)
     {
         bool firstCond = items.Any(i => slot1 == i.Data);

@@ -157,10 +157,10 @@ offset_bottom = 40.0
 
 [node name="Ice" parent="Game Manager/Extras" unique_id=1672758164 instance=ExtResource("3_pepxp")]
 layout_mode = 1
-offset_left = 341.0
-offset_top = 368.0
-offset_right = 556.16
-offset_bottom = 573.4
+offset_left = 331.0
+offset_top = 354.0
+offset_right = 546.16
+offset_bottom = 559.4
 grow_horizontal = 1
 grow_vertical = 1
 scale = Vector2(0.32, 0.32)
@@ -267,11 +267,10 @@ offset_bottom = 23.0
 
 [node name="Customer" type="Node" parent="Game Manager" unique_id=721454499 node_paths=PackedStringArray("meter")]
 script = ExtResource("8_tiqg5")
-DefaultPatience = 5
+CustomerNode = ExtResource("9_xixg1")
+PositionX = 890
+PositionY = 561
 meter = NodePath("Patience Meter")
-
-[node name="Ghost" parent="Game Manager/Customer" unique_id=1936965729 instance=ExtResource("9_xixg1")]
-position = Vector2(891, 555)
 
 [node name="Patience Meter" type="Label" parent="Game Manager/Customer" unique_id=517950898]
 z_index = 2

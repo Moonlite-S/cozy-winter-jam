@@ -104,6 +104,13 @@ public partial class GameManager : Control
     /// It still needs to pass through another check
     /// to verify if the drink is what the customer wants.
     /// </summary>
+    /// <remarks>
+    /// WARNING: If *result* is false at the end due to *VerifyRecipe*,
+    /// then *DisplayName* will be null since that property
+    /// can only be filled when it reaches a valid recipe.
+    /// I could fix it by setting it to be an empty string,
+    /// but its fixed using the guard clause on *MixButtonDrink()*.
+    /// </remarks>
     private (string recipe_name, bool result) CheckRecipe()
     {
         (string recipe_name, bool result) SelectedRecipe = default;
@@ -125,15 +132,17 @@ public partial class GameManager : Control
 
         (string recipe_name, bool result) = CheckRecipe();
 
-        if (result)
+        if (result && recipe_name.Equals(Customer.CurrentCustomer.ChosenRecipe.DisplayName))
+            GD.Print($"CORRECT DRINK MIXED: {recipe_name}");
+        else if (result)
             GD.Print($"MIX DRINKED: {recipe_name}");
         else
             GD.Print("NOT A VALID DRINK");
     }
 
-    private void OnCustomerTimeout()
+    private void OnCustomerTimeout(Customer cust)
     {
-        GD.Print("bruh");
-        Money -= 5; // Replaced when I add the amount changed in the params
+        GD.Print("Ghost mad, leaving...");
+        cust.CreateCustomer();
     }
 }
