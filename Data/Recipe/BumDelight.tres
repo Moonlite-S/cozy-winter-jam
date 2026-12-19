@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://c2eiovnhaqym"]
+
+[ext_resource type="Script" uid="uid://byb6vldivnywj" path="res://Code/RecipeData.cs" id="1_h4cjh"]
+[ext_resource type="Resource" uid="uid://csat17rxc1pel" path="res://Data/Spirit/Bum.tres" id="2_tjk1a"]
+[ext_resource type="Resource" uid="uid://cv32c3aktkhsv" path="res://Data/Mixer/OrangeJuice.tres" id="3_quigl"]
+[ext_resource type="Resource" uid="uid://dnt1yqa1uws3k" path="res://Data/Extra/Ice.tres" id="4_x5ff1"]
+
+[resource]
+script = ExtResource("1_h4cjh")
+DisplayName = "Bum Delight"
+slot1 = ExtResource("2_tjk1a")
+slot2 = ExtResource("3_quigl")
+slot3Optional = ExtResource("4_x5ff1")
+metadata/_custom_type_script = "uid://byb6vldivnywj"

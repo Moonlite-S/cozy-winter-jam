@@ -3,15 +3,20 @@
 [ext_resource type="Texture2D" uid="uid://b5bo8gc7tdtwk" path="res://Assets/PlaceHolderMan_IdleV2.png" id="1_xixg1"]
 [ext_resource type="Script" uid="uid://dxasnxri1qgg5" path="res://Code/GameManager.cs" id="2_0olxm"]
 [ext_resource type="PackedScene" uid="uid://vwjfkso20d64" path="res://Extras/Ice.tscn" id="3_pepxp"]
+[ext_resource type="Resource" uid="uid://c2eiovnhaqym" path="res://Data/Recipe/BumDelight.tres" id="3_tiqg5"]
 [ext_resource type="PackedScene" uid="uid://c76qx740bi5d2" path="res://Spirits/Cocoa.tscn" id="3_xixg1"]
+[ext_resource type="Resource" uid="uid://bcsjlcnm8wrai" path="res://Data/Recipe/Samurai.tres" id="4_crm4c"]
 [ext_resource type="PackedScene" uid="uid://pcm5fc4sl0yi" path="res://Spirits/Juso.tscn" id="4_ht214"]
 [ext_resource type="PackedScene" uid="uid://xrfp7t154vrx" path="res://Mixers/CranberryJuice.tscn" id="4_j6hlt"]
 [ext_resource type="PackedScene" uid="uid://cbxudw7irkb4i" path="res://Extras/Marshmellow.tscn" id="4_tiqg5"]
 [ext_resource type="PackedScene" uid="uid://dspfwexhjtbda" path="res://Spirits/GhostLoyal.tscn" id="5_00le3"]
 [ext_resource type="PackedScene" uid="uid://bc6710csbi6n3" path="res://Mixers/LimeSoda.tscn" id="5_53iyf"]
+[ext_resource type="Resource" uid="uid://bxxj4wjkmwyi8" path="res://Data/Recipe/CherryRocks.tres" id="5_k2v8y"]
 [ext_resource type="PackedScene" uid="uid://ccli361h24rgs" path="res://Spirits/Bum.tscn" id="6_53iyf"]
+[ext_resource type="Resource" uid="uid://dptr5vc3ufvdj" path="res://Data/Recipe/TripleMurder.tres" id="6_gnwau"]
 [ext_resource type="PackedScene" uid="uid://p222n530oa4v" path="res://Mixers/ColaSoda.tscn" id="6_pepxp"]
 [ext_resource type="PackedScene" uid="uid://b3luf8abdm7ar" path="res://Spirits/Spoke.tscn" id="7_pepxp"]
+[ext_resource type="Resource" uid="uid://cgc3xklyaw4lf" path="res://Data/Recipe/Paradise.tres" id="7_x1isp"]
 [ext_resource type="Script" uid="uid://dwpn6mp2q54g8" path="res://Code/Customer.cs" id="8_tiqg5"]
 [ext_resource type="PackedScene" uid="uid://b7kw6mcumtxyd" path="res://Scenes/ghost.tscn" id="9_xixg1"]
 [ext_resource type="PackedScene" uid="uid://bpi7ftxrq821b" path="res://Mixers/OrangeJuice.tscn" id="10_0olxm"]
@@ -140,6 +145,7 @@ script = ExtResource("2_0olxm")
 StartTime = 20.0
 MixButton = NodePath("Mix Button/TextureRect")
 MixButtonUI = NodePath("Mix Button")
+recipes = Array[Object]([ExtResource("3_tiqg5"), ExtResource("4_crm4c"), ExtResource("5_k2v8y"), ExtResource("6_gnwau"), ExtResource("7_x1isp")])
 metadata/_edit_lock_ = true
 
 [node name="Extras" type="Control" parent="Game Manager" unique_id=660280825]

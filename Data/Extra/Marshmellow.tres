@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DrinkItemData" format=3 uid="uid://b0lkpngl81tgt"]
+
+[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="1_2vkgg"]
+
+[resource]
+script = ExtResource("1_2vkgg")
+DisplayName = "Marshmellow"
+Category = 3
+metadata/_custom_type_script = "uid://kqgjt6vu2sdg"

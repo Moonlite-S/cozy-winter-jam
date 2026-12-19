@@ -2,18 +2,13 @@
 
 [ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_nbna7"]
 [ext_resource type="Texture2D" uid="uid://b3lvpfwhrhpi3" path="res://Assets/Sprits/Coffee_Mug.png" id="1_ojxa8"]
-[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="2_twx0p"]
-
-[sub_resource type="Resource" id="Resource_qykwn"]
-script = ExtResource("2_twx0p")
-DisplayName = "Cocoa"
-metadata/_custom_type_script = "uid://kqgjt6vu2sdg"
+[ext_resource type="Resource" uid="uid://deab7jgryyiyt" path="res://Data/Spirit/Cocoa.tres" id="2_nbna7"]
 
 [node name="Cocoa" type="Control" unique_id=1656214561 node_paths=PackedStringArray("Button")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_nbna7")
-Data = SubResource("Resource_qykwn")
+Data = ExtResource("2_nbna7")
 Button = NodePath("TextureButton")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1287558684]

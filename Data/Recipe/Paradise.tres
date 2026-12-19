@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://cgc3xklyaw4lf"]
+
+[ext_resource type="Script" uid="uid://byb6vldivnywj" path="res://Code/RecipeData.cs" id="1_0lvmx"]
+[ext_resource type="Resource" uid="uid://dtekgtl2hn1f5" path="res://Data/Spirit/Spoke.tres" id="2_hoxie"]
+[ext_resource type="Resource" uid="uid://c05shhibou7d1" path="res://Data/Mixer/LimeSoda.tres" id="3_6d6f1"]
+[ext_resource type="Resource" uid="uid://dnt1yqa1uws3k" path="res://Data/Extra/Ice.tres" id="4_p0253"]
+
+[resource]
+script = ExtResource("1_0lvmx")
+DisplayName = "Paradise"
+slot1 = ExtResource("2_hoxie")
+slot2 = ExtResource("3_6d6f1")
+slot3Optional = ExtResource("4_p0253")
+metadata/_custom_type_script = "uid://byb6vldivnywj"

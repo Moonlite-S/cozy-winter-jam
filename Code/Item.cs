@@ -36,6 +36,11 @@ public partial class Item : Control
         Button.SelfModulate = chosen ? ChosenColor : Colors.White;
     }
 
+    public override string ToString()
+    {
+        return Data.DisplayName;
+    }
+
     // Automatically masks the image so that empty space aren't counted
     // towards hovers and clicks
     private static void _CreateMask(TextureButton btn)

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DrinkItemData" format=3 uid="uid://cv32c3aktkhsv"]
+
+[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="1_12uxx"]
+
+[resource]
+script = ExtResource("1_12uxx")
+DisplayName = "Orange Juice"
+Category = 2
+metadata/_custom_type_script = "uid://kqgjt6vu2sdg"

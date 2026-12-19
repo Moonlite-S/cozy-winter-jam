@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://bcsjlcnm8wrai"]
+
+[ext_resource type="Script" uid="uid://byb6vldivnywj" path="res://Code/RecipeData.cs" id="1_hc0f8"]
+[ext_resource type="Resource" uid="uid://br754at8mdd14" path="res://Data/Spirit/Juso.tres" id="2_h38le"]
+[ext_resource type="Resource" uid="uid://c05shhibou7d1" path="res://Data/Mixer/LimeSoda.tres" id="3_2rngg"]
+
+[resource]
+script = ExtResource("1_hc0f8")
+DisplayName = "Samurai"
+slot1 = ExtResource("2_h38le")
+slot2 = ExtResource("3_2rngg")
+metadata/_custom_type_script = "uid://byb6vldivnywj"

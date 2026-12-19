@@ -1,14 +1,8 @@
 [gd_scene format=3 uid="uid://vwjfkso20d64"]
 
 [ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_osrb3"]
-[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="2_hp2ux"]
+[ext_resource type="Resource" uid="uid://dnt1yqa1uws3k" path="res://Data/Extra/Ice.tres" id="2_osrb3"]
 [ext_resource type="Texture2D" uid="uid://mkbitbh4p63e" path="res://Assets/Extras/screenshot_20261217_191445-region.png" id="2_swlvo"]
-
-[sub_resource type="Resource" id="Resource_axniw"]
-script = ExtResource("2_hp2ux")
-DisplayName = "Ice"
-Category = 3
-metadata/_custom_type_script = "uid://kqgjt6vu2sdg"
 
 [node name="Ice" type="CenterContainer" unique_id=1672758164 node_paths=PackedStringArray("Button")]
 anchors_preset = -1
@@ -19,7 +13,7 @@ offset_bottom = -0.120010376
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_osrb3")
-Data = SubResource("Resource_axniw")
+Data = ExtResource("2_osrb3")
 Button = NodePath("TextureButton")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=995297787]

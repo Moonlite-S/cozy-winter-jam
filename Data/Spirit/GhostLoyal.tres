@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DrinkItemData" format=3 uid="uid://c7y3n4tfixky3"]
+
+[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="1_844vb"]
+
+[resource]
+script = ExtResource("1_844vb")
+DisplayName = "Ghost Loyal"
+metadata/_custom_type_script = "uid://kqgjt6vu2sdg"

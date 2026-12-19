@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DrinkItemData" format=3 uid="uid://6u1rc7jlikp"]
+
+[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="1_bfmk3"]
+
+[resource]
+script = ExtResource("1_bfmk3")
+DisplayName = "Cola Soda"
+Category = 2
+metadata/_custom_type_script = "uid://kqgjt6vu2sdg"

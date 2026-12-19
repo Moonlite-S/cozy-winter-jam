@@ -18,6 +18,9 @@ public partial class GameManager : Control
     public Control MixButtonUI { get; set; }
 
     [Export]
+    public RecipeData[] recipes { get; set; }
+
+    [Export]
     public int Money { get; set; } = 0;
 
     public List<Item> ChosenItems = new List<Item>();
@@ -104,11 +107,39 @@ public partial class GameManager : Control
                 ExtraChosen = true;
         }
 
-        MixButtonUI.Visible = (SpiritChosen && MixerChosen && ExtraChosen);
+        MixButtonUI.Visible = (SpiritChosen && MixerChosen);
+    }
+
+    /// <summary>
+    /// Simply checks any recipe matches with any
+    /// of the selected items.
+    /// It still needs to pass through another check
+    /// to verify if the drink is what the customer wants.
+    /// </summary>
+    private (string recipe_name, bool result) CheckRecipe()
+    {
+        (string recipe_name, bool result) SelectedRecipe = default;
+        bool check = recipes.Any(rec =>
+        {
+            (string recipe_name, bool result) check = rec.VerifyRecipe(ChosenItems);
+            if (check.result)
+                SelectedRecipe = check;
+
+            return check.result;
+        });
+
+        return SelectedRecipe;
     }
 
     private void OnMixButtonClicked()
     {
-        GD.Print("MIX DRINKED");
+        GD.Print($"Current item list {string.Join(",", ChosenItems)}");
+
+        (string recipe_name, bool result) = CheckRecipe();
+
+        if (result)
+            GD.Print($"MIX DRINKED: {recipe_name}");
+        else
+            GD.Print("NOT A VALID DRINK");
     }
 }

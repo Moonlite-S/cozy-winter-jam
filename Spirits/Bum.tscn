@@ -2,18 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://bed1tp7qixr84" path="res://Assets/Sprits/screenshot_20261215_205001-region.png" id="1_ewalr"]
 [ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_nsn1r"]
-[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="2_d1f1c"]
-
-[sub_resource type="Resource" id="Resource_b0sl4"]
-script = ExtResource("2_d1f1c")
-DisplayName = "Bum"
-metadata/_custom_type_script = "uid://kqgjt6vu2sdg"
+[ext_resource type="Resource" uid="uid://csat17rxc1pel" path="res://Data/Spirit/Bum.tres" id="2_n067w"]
 
 [node name="Bum" type="Control" unique_id=1794273708 node_paths=PackedStringArray("Button")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_nsn1r")
-Data = SubResource("Resource_b0sl4")
+Data = ExtResource("2_n067w")
 Button = NodePath("TextureButton")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1287558684]

@@ -2,18 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://dnlshsami2jlu" path="res://Assets/Sprits/screenshot_20261215_204954-region.png" id="1_a4p78"]
 [ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_r462b"]
-[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="2_ufemy"]
-
-[sub_resource type="Resource" id="Resource_4r5uk"]
-script = ExtResource("2_ufemy")
-DisplayName = "Juso"
-metadata/_custom_type_script = "uid://kqgjt6vu2sdg"
+[ext_resource type="Resource" uid="uid://br754at8mdd14" path="res://Data/Spirit/Juso.tres" id="2_r462b"]
 
 [node name="Juso" type="Control" unique_id=1766565890 node_paths=PackedStringArray("Button")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_r462b")
-Data = SubResource("Resource_4r5uk")
+Data = ExtResource("2_r462b")
 Button = NodePath("TextureButton")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1287558684]
