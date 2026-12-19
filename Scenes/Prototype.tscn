@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://dwpn6mp2q54g8" path="res://Code/Customer.cs" id="8_tiqg5"]
 [ext_resource type="PackedScene" uid="uid://b7kw6mcumtxyd" path="res://Scenes/ghost.tscn" id="9_xixg1"]
 [ext_resource type="PackedScene" uid="uid://bpi7ftxrq821b" path="res://Mixers/OrangeJuice.tscn" id="10_0olxm"]
+[ext_resource type="AudioStream" uid="uid://dddg5j88rli8" path="res://週末京都現実逃避.mp3" id="25_cglua"]
 [ext_resource type="Texture2D" uid="uid://ba47tejnthf56" path="res://Assets/Mix_Button.png" id="25_qst5p"]
 
 [node name="Prototype" type="Node2D" unique_id=562749288]
@@ -256,3 +257,7 @@ offset_top = 54.0
 offset_right = 222.0
 offset_bottom = 118.0
 resize_font_to_fit = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=680134209]
+stream = ExtResource("25_cglua")
+autoplay = true

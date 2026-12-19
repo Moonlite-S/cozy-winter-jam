@@ -11,4 +11,5 @@ No AI was used in the creation of this game.
 ## License
 - Code: MIT
 - Art: RxDnA, [CC0](https://creativecommons.org/public-domain/)
-- Music: 
+- Music: Sharou
+https://www.youtube.com/watch?v=HT6q8GqDHPA&list=RDHT6q8GqDHPA&start_radio=1
