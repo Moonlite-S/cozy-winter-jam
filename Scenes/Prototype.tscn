@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://xmiys30l1fwq"]
 
-[ext_resource type="Texture2D" uid="uid://b5bo8gc7tdtwk" path="res://Assets/PlaceHolderMan_IdleV2.png" id="1_xixg1"]
+[ext_resource type="Texture2D" uid="uid://sqsd0jgm1501" path="res://Assets/PlaceHolderManV9.png" id="1_y6px3"]
 [ext_resource type="Script" uid="uid://dxasnxri1qgg5" path="res://Code/GameManager.cs" id="2_0olxm"]
-[ext_resource type="Script" uid="uid://cwimnrpvffv0i" path="res://Code/PlayerAnimatedSprite.cs" id="2_gnwau"]
 [ext_resource type="PackedScene" uid="uid://vwjfkso20d64" path="res://Extras/Ice.tscn" id="3_pepxp"]
 [ext_resource type="Resource" uid="uid://c2eiovnhaqym" path="res://Data/Recipe/BumDelight.tres" id="3_tiqg5"]
 [ext_resource type="Texture2D" uid="uid://cweanqadkof1s" path="res://Assets/Shelf.png" id="3_x1isp"]
@@ -26,75 +25,15 @@
 [ext_resource type="PackedScene" uid="uid://bpi7ftxrq821b" path="res://Mixers/OrangeJuice.tscn" id="10_0olxm"]
 [ext_resource type="Texture2D" uid="uid://ba47tejnthf56" path="res://Assets/Mix_Button.png" id="25_qst5p"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sfvmy"]
-atlas = ExtResource("1_xixg1")
-region = Rect2(0, 0, 16, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1h0e5"]
-atlas = ExtResource("1_xixg1")
-region = Rect2(16, 0, 16, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fslth"]
-atlas = ExtResource("1_xixg1")
-region = Rect2(32, 0, 16, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bdro6"]
-atlas = ExtResource("1_xixg1")
-region = Rect2(48, 0, 16, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_scpsf"]
-atlas = ExtResource("1_xixg1")
-region = Rect2(64, 0, 16, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ppmsa"]
-atlas = ExtResource("1_xixg1")
-region = Rect2(80, 0, 16, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_og5wd"]
-atlas = ExtResource("1_xixg1")
-region = Rect2(96, 0, 16, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_41f5n"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sfvmy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1h0e5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fslth")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bdro6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_scpsf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ppmsa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_og5wd")
-}],
-"loop": 1,
-"name": &"Idle",
-"speed": 7.0
-}]
-
 [node name="Prototype" type="Node2D" unique_id=562749288]
 
 [node name="Player" type="Node2D" parent="." unique_id=85117645]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=234853453]
+[node name="AnimatedSprite2D" type="Sprite2D" parent="Player" unique_id=2104022245]
 texture_filter = 1
 position = Vector2(206.00003, 327)
-scale = Vector2(13.625, 13.625)
-sprite_frames = SubResource("SpriteFrames_41f5n")
-animation = &"Idle"
-frame_progress = 0.03469754
-script = ExtResource("2_gnwau")
+scale = Vector2(0.7949284, 0.7949284)
+texture = ExtResource("1_y6px3")
 
 [node name="BG Stuff" type="Node" parent="." unique_id=636615501]
 
