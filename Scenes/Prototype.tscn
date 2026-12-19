@@ -131,7 +131,7 @@ offset_bottom = 651.0
 mouse_filter = 2
 color = Color(0.17716506, 0.09308847, 0.011578911, 1)
 
-[node name="Game Manager" type="Control" parent="." unique_id=756667588 node_paths=PackedStringArray("MixButton")]
+[node name="Game Manager" type="Control" parent="." unique_id=756667588 node_paths=PackedStringArray("MixButton", "MixButtonUI")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -139,6 +139,7 @@ offset_bottom = 40.0
 script = ExtResource("2_0olxm")
 StartTime = 20.0
 MixButton = NodePath("Mix Button/TextureRect")
+MixButtonUI = NodePath("Mix Button")
 metadata/_edit_lock_ = true
 
 [node name="Extras" type="Control" parent="Game Manager" unique_id=660280825]
@@ -156,7 +157,7 @@ grow_horizontal = 1
 grow_vertical = 1
 scale = Vector2(0.32, 0.32)
 
-[node name="Control" parent="Game Manager/Extras" unique_id=356548384 instance=ExtResource("4_tiqg5")]
+[node name="Marshmellow" parent="Game Manager/Extras" unique_id=356548384 instance=ExtResource("4_tiqg5")]
 layout_mode = 1
 offset_left = 380.00003
 offset_top = 282.0
@@ -216,7 +217,7 @@ offset_right = 630.0
 offset_bottom = -16.0
 scale = Vector2(0.29, 0.29)
 
-[node name="Spirit" parent="Game Manager/Spirits" unique_id=1766565890 instance=ExtResource("4_ht214")]
+[node name="Juso" parent="Game Manager/Spirits" unique_id=1766565890 instance=ExtResource("4_ht214")]
 layout_mode = 0
 offset_left = 423.0
 offset_top = -6.0
@@ -276,6 +277,7 @@ script = ExtResource("8_tiqg5")
 position = Vector2(891, 555)
 
 [node name="Mix Button" type="CenterContainer" parent="Game Manager" unique_id=739970161]
+visible = false
 z_index = 2
 layout_mode = 0
 offset_left = 510.0

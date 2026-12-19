@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://p222n530oa4v"]
 
-[ext_resource type="Script" uid="uid://x7edvpt8hhjl" path="res://Code/MixerNode.cs" id="1_0ppmk"]
+[ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_7hffv"]
 [ext_resource type="Texture2D" uid="uid://cy3lc4ixptsjb" path="res://Assets/Mixers/screenshot_20261217_191409-region.png" id="2_7hffv"]
+[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="2_kocsr"]
+
+[sub_resource type="Resource" id="Resource_lcnsb"]
+script = ExtResource("2_kocsr")
+DisplayName = "Cola Soda"
+Category = 2
+metadata/_custom_type_script = "uid://kqgjt6vu2sdg"
 
 [node name="ColaSoda" type="CenterContainer" unique_id=492302468 node_paths=PackedStringArray("Button")]
 anchors_preset = -1
@@ -15,8 +22,8 @@ offset_bottom = 150.776
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.5, 0.5)
-script = ExtResource("1_0ppmk")
-type = 2
+script = ExtResource("1_7hffv")
+Data = SubResource("Resource_lcnsb")
 Button = NodePath("TextureButton")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=572694156]

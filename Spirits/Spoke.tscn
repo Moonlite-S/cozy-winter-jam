@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://b3luf8abdm7ar"]
 
 [ext_resource type="Texture2D" uid="uid://br8mtrvdp0qvy" path="res://Assets/Sprits/screenshot_20261215_204950-region.png" id="1_j5vij"]
-[ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/SpiritNode.cs" id="1_p8pma"]
+[ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_ohx3i"]
+[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="2_fbly0"]
+
+[sub_resource type="Resource" id="Resource_nsn1r"]
+script = ExtResource("2_fbly0")
+DisplayName = "Spoke"
+metadata/_custom_type_script = "uid://kqgjt6vu2sdg"
 
 [node name="Spoke" type="Control" unique_id=1115667440 node_paths=PackedStringArray("Button")]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_p8pma")
-type = 4
+script = ExtResource("1_ohx3i")
+Data = SubResource("Resource_nsn1r")
 Button = NodePath("TextureButton")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1287558684]

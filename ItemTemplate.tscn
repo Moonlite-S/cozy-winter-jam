@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cw56atfujrwvl"]
+
+[ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_r1kem"]
+[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="2_nx43l"]
+[ext_resource type="Texture2D" uid="uid://2pf0c6msayd0" path="res://Assets/Mixers/screenshot_20261217_191358-region.png" id="3_gb40v"]
+
+[sub_resource type="Resource" id="Resource_v7hb1"]
+script = ExtResource("2_nx43l")
+DisplayName = "Orange Juice"
+Category = 2
+metadata/_custom_type_script = "uid://kqgjt6vu2sdg"
+
+[node name="Control" type="CenterContainer" unique_id=492302468]
+anchors_preset = -1
+anchor_left = 0.22200002
+anchor_right = 0.30400002
+anchor_bottom = 0.238
+offset_left = 0.25598145
+offset_top = 4.0
+offset_right = 94.79199
+offset_bottom = 150.776
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_r1kem")
+Data = SubResource("Resource_v7hb1")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=572694156]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("3_gb40v")

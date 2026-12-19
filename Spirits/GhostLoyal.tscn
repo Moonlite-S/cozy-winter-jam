@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://dspfwexhjtbda"]
 
-[ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/SpiritNode.cs" id="1_bg6ke"]
+[ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_j4po4"]
 [ext_resource type="Texture2D" uid="uid://dswvbtr2mo1a3" path="res://Assets/Sprits/screenshot_20261215_204946-region.png" id="1_r0qq6"]
+[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="2_1fpkt"]
+
+[sub_resource type="Resource" id="Resource_pepxp"]
+script = ExtResource("2_1fpkt")
+DisplayName = "Ghost Loyal"
+metadata/_custom_type_script = "uid://kqgjt6vu2sdg"
 
 [node name="GhostLoyal" type="Control" unique_id=1068919389 node_paths=PackedStringArray("Button")]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_bg6ke")
-type = 2
+script = ExtResource("1_j4po4")
+Data = SubResource("Resource_pepxp")
 Button = NodePath("TextureButton")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1287558684]

@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://xrfp7t154vrx"]
 
-[ext_resource type="Script" uid="uid://x7edvpt8hhjl" path="res://Code/MixerNode.cs" id="1_tow6p"]
+[ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_2s2vi"]
 [ext_resource type="Texture2D" uid="uid://ctetm8gjaijoa" path="res://Assets/Mixers/screenshot_20261217_191406-region.png" id="2_2s2vi"]
+[ext_resource type="Script" uid="uid://kqgjt6vu2sdg" path="res://Code/DrinkItemData.cs" id="2_qnqbt"]
+
+[sub_resource type="Resource" id="Resource_tow6p"]
+script = ExtResource("2_qnqbt")
+DisplayName = "Cranberry Juice"
+Category = 2
+metadata/_custom_type_script = "uid://kqgjt6vu2sdg"
 
 [node name="CranberryJuice" type="CenterContainer" unique_id=492302468 node_paths=PackedStringArray("Button")]
 anchors_preset = 8
@@ -15,8 +22,8 @@ offset_right = -345.0
 offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_tow6p")
-type = 1
+script = ExtResource("1_2s2vi")
+Data = SubResource("Resource_tow6p")
 Button = NodePath("TextureButton")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=572694156]
