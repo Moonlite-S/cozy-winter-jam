@@ -11,17 +11,26 @@ public partial class GameManager : Control
     public float StartTime { get; set; } = 300f;
 
     [Export]
+    public BaseButton MixButton { get; set; }
+
+    [Export]
     public int Money { get; set; } = 0;
 
     public Drink.Spirit? ChosenSpirit { get; set; }
+    public Drink.Mixer? ChosenMixer { get; set; }
+    public Drink.Extra? ChosenExtra { get; set; }
 
     public int GhostCurrentPatience { get; set; } = 0;
 
     private Timer timer { get; set; }
     private Label timerUI { get; set; }
-    private Spirit[] spirits = [];
+    private SpiritNode[] spirits = [];
+    private MixerNode[] mixers = [];
+    private ExtraNode[] extras = [];
 
-    // Normalized to 0 to 1
+    private bool AllChosen => ChosenSpirit != null && ChosenMixer != null && ChosenExtra != null;
+
+    // Percent Descent babyyyyyyy~~
     private float TimeRemaining => (float)(timer.TimeLeft / timer.WaitTime);
 
     public override void _Ready()
@@ -29,9 +38,21 @@ public partial class GameManager : Control
         timer = GetNode<Timer>("Timer");
         timerUI = GetNode<Label>("Timer UI");
 
-        spirits = GetNode("Spirits").GetChildren().OfType<Spirit>().ToArray();
-        foreach (Spirit spr in spirits)
+        // Fucking Yandere Dev looking ass code
+
+        spirits = GetNode("Spirits").GetChildren().OfType<SpiritNode>().ToArray();
+        foreach (SpiritNode spr in spirits)
             spr.Clicked += OnSpiritClicked;
+
+        mixers = GetNode("Mixers").GetChildren().OfType<MixerNode>().ToArray();
+        foreach (MixerNode mix in mixers)
+            mix.Clicked += OnMixerClicked;
+
+        extras = GetNode("Extras").GetChildren().OfType<ExtraNode>().ToArray();
+        foreach (ExtraNode ext in extras)
+            ext.Clicked += OnExtraClicked;
+
+        MixButton.Pressed += OnMixButtonClicked;
 
         timer.Timeout += OnTimeout;
         timer.OneShot = true;
@@ -63,7 +84,42 @@ public partial class GameManager : Control
     {
         ChosenSpirit = ChosenSpirit == spr ? null : spr;
 
-        foreach (Spirit spirit in spirits)
+        foreach (SpiritNode spirit in spirits)
             spirit.SetChosen(spirit.type == ChosenSpirit);
+
+        OnSelectionChanged();
+    }
+
+    private void OnMixerClicked(Drink.Mixer mix)
+    {
+        ChosenMixer = ChosenMixer == mix ? null : mix;
+
+        foreach (MixerNode mixer in mixers)
+            mixer.SetChosen(mixer.type == ChosenMixer);
+
+        OnSelectionChanged();
+    }
+
+    private void OnExtraClicked(Drink.Extra mix)
+    {
+        ChosenExtra = ChosenExtra == mix ? null : mix;
+
+        foreach (ExtraNode extra in extras)
+            extra.SetChosen(extra.type == ChosenExtra);
+
+        OnSelectionChanged();
+    }
+
+    private void OnSelectionChanged()
+    {
+        MixButton.Disabled = !AllChosen;
+
+        if (AllChosen)
+            GD.Print("ALL TRIGGERED");
+    }
+
+    private void OnMixButtonClicked()
+    {
+        GD.Print("MIX DRINKED");
     }
 }

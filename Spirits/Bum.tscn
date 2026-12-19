@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ccli361h24rgs"]
 
 [ext_resource type="Texture2D" uid="uid://bed1tp7qixr84" path="res://Assets/Sprits/screenshot_20261215_205001-region.png" id="1_ewalr"]
-[ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/Spirit.cs" id="1_ol7kl"]
+[ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/SpiritNode.cs" id="1_ol7kl"]
 
 [node name="Bum" type="Control" unique_id=1794273708 node_paths=PackedStringArray("Button")]
 layout_mode = 3

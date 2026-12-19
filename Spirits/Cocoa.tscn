@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c76qx740bi5d2"]
 
 [ext_resource type="Texture2D" uid="uid://b3lvpfwhrhpi3" path="res://Assets/Sprits/Coffee_Mug.png" id="1_ojxa8"]
-[ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/Spirit.cs" id="1_poj1j"]
+[ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/SpiritNode.cs" id="1_poj1j"]
 
 [node name="Cocoa" type="Control" unique_id=1656214561 node_paths=PackedStringArray("Button")]
 layout_mode = 3

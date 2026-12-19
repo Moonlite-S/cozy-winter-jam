@@ -1,5 +1,13 @@
 namespace Drink;
 
+public enum Category
+{
+    Spirit,
+    Cocktail,
+    Mixer,
+    Extra,
+}
+
 public enum Spirit
 {
     Bum,

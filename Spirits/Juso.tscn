@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://pcm5fc4sl0yi"]
 
 [ext_resource type="Texture2D" uid="uid://dnlshsami2jlu" path="res://Assets/Sprits/screenshot_20261215_204954-region.png" id="1_a4p78"]
-[ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/Spirit.cs" id="1_it33y"]
+[ext_resource type="Script" uid="uid://c0erojdjwnmc7" path="res://Code/SpiritNode.cs" id="1_it33y"]
 
 [node name="Juso" type="Control" unique_id=1766565890 node_paths=PackedStringArray("Button")]
 layout_mode = 3

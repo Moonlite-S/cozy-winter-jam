@@ -1,6 +1,6 @@
 using Godot;
 
-public partial class Spirit : Control
+public partial class SpiritNode : Control
 {
     [Export]
     public Drink.Spirit type { get; private set; }
@@ -10,6 +10,9 @@ public partial class Spirit : Control
 
     [Signal]
     public delegate void ClickedEventHandler(Drink.Spirit spr);
+
+    [Export]
+    public Color ChosenColor { get; set; } = new Color("8a3273");
 
     // called when the node enters the scene tree for the first time.
     public override void _Ready()
@@ -27,7 +30,7 @@ public partial class Spirit : Control
 
     public void SetChosen(bool chosen)
     {
-        Button.SelfModulate = chosen ? new Color("8a3273") : Colors.White;
+        Button.SelfModulate = chosen ? ChosenColor : Colors.White;
     }
 
     // Automatically masks the image so that empty space aren't counted

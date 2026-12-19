@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cnn00gl7du0wo"]
+
+[ext_resource type="Script" uid="uid://bs41uneag5dfc" path="res://ExtraNode.cs" id="1_lt37h"]
+[ext_resource type="Texture2D" uid="uid://ch2pimva4l6kw" path="res://Assets/Extras/MarshyMells.png" id="2_lt37h"]
+
+[node name="Control" type="CenterContainer" unique_id=1672758164 node_paths=PackedStringArray("Button")]
+anchors_preset = -1
+anchor_right = 0.19600001
+anchor_bottom = 0.31500003
+offset_left = -207.0
+offset_top = -218.0
+offset_right = 207.208
+offset_bottom = 217.87999
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_lt37h")
+Button = NodePath("TextureButton")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=995297787]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("2_lt37h")

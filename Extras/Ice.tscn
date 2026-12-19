@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://vwjfkso20d64"]
+
+[ext_resource type="Script" uid="uid://bs41uneag5dfc" path="res://ExtraNode.cs" id="1_yf8ul"]
+[ext_resource type="Texture2D" uid="uid://mkbitbh4p63e" path="res://Assets/Extras/screenshot_20261217_191445-region.png" id="2_swlvo"]
+
+[node name="Ice" type="CenterContainer" unique_id=1672758164 node_paths=PackedStringArray("Button")]
+anchors_preset = -1
+anchor_right = 0.19600001
+anchor_bottom = 0.31500003
+offset_right = 0.20799255
+offset_bottom = -0.120010376
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yf8ul")
+type = 1
+Button = NodePath("TextureButton")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=995297787]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("2_swlvo")
