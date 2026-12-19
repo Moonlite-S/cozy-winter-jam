@@ -10,5 +10,5 @@ script = ExtResource("1_rbe8q")
 DisplayName = "Triple Murder"
 slot1 = ExtResource("2_xpjok")
 slot2 = ExtResource("3_m8gbq")
-slot3Optional = ExtResource("4_yi2lc")
+slot3 = ExtResource("4_yi2lc")
 metadata/_custom_type_script = "uid://byb6vldivnywj"

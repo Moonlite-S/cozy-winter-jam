@@ -21,11 +21,12 @@ public partial class GameManager : Control
     public RecipeData[] recipes { get; set; }
 
     [Export]
+    public Customer Customer { get; set; }
+
+    [Export]
     public int Money { get; set; } = 0;
 
     public List<Item> ChosenItems = new List<Item>();
-
-    public int GhostCurrentPatience { get; set; } = 0;
 
     private Timer timer { get; set; }
     private Label timerUI { get; set; }
@@ -34,8 +35,7 @@ public partial class GameManager : Control
 
     private string[] Categories = ["Spirits", "Mixers", "Extras"];
 
-    // Percent Descent babyyyyyyy~~
-    private float TimeRemaining => (float)(timer.TimeLeft / timer.WaitTime);
+    // private float TimeRemaining => (float)(timer.TimeLeft / timer.WaitTime);
 
     public override void _Ready()
     {
@@ -51,6 +51,7 @@ public partial class GameManager : Control
             it.Clicked += OnClicked;
 
         MixButton.Pressed += OnMixButtonClicked;
+        Customer.OutOfTime += OnCustomerTimeout;
 
         timer.Timeout += OnTimeout;
         timer.OneShot = true;
@@ -59,17 +60,7 @@ public partial class GameManager : Control
 
     public override void _Process(double delta)
     {
-        // timerUI.Text = Mathf.CeilToInt(timer.TimeLeft).ToString();
-        DrawProgress(timerUI);
-    }
-
-    // TODO: Eventually replace this with real art
-    private void DrawProgress(Label timerUI)
-    {
-        int step = Mathf.CeilToInt(TimeRemaining * 10);
-        string bar = new string('█', step).PadRight(10, '░');
-
-        timerUI.Text = bar;
+        timerUI.Text = $"Time Remaining: {Mathf.CeilToInt(timer.TimeLeft).ToString()} seconds.";
     }
 
     private void OnTimeout()
@@ -94,8 +85,7 @@ public partial class GameManager : Control
     private void OnSelectionChanged()
     {
         bool SpiritChosen = false,
-            MixerChosen = false,
-            ExtraChosen = false;
+            MixerChosen = false;
 
         foreach (Item it in ChosenItems)
         {
@@ -103,8 +93,6 @@ public partial class GameManager : Control
                 SpiritChosen = true;
             else if (it.Data.Category == Drink.Category.Mixer)
                 MixerChosen = true;
-            else if (it.Data.Category == Drink.Category.Extra)
-                ExtraChosen = true;
         }
 
         MixButtonUI.Visible = (SpiritChosen && MixerChosen);
@@ -141,5 +129,11 @@ public partial class GameManager : Control
             GD.Print($"MIX DRINKED: {recipe_name}");
         else
             GD.Print("NOT A VALID DRINK");
+    }
+
+    private void OnCustomerTimeout()
+    {
+        GD.Print("bruh");
+        Money -= 5; // Replaced when I add the amount changed in the params
     }
 }

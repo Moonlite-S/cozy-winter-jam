@@ -10,5 +10,5 @@ script = ExtResource("1_8xg6v")
 DisplayName = "Cherry Rocks"
 slot1 = ExtResource("2_dlufq")
 slot2 = ExtResource("3_nxwjg")
-slot3Optional = ExtResource("4_ey8v0")
+slot3 = ExtResource("4_ey8v0")
 metadata/_custom_type_script = "uid://byb6vldivnywj"

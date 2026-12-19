@@ -10,5 +10,5 @@ script = ExtResource("1_h4cjh")
 DisplayName = "Bum Delight"
 slot1 = ExtResource("2_tjk1a")
 slot2 = ExtResource("3_quigl")
-slot3Optional = ExtResource("4_x5ff1")
+slot3 = ExtResource("4_x5ff1")
 metadata/_custom_type_script = "uid://byb6vldivnywj"

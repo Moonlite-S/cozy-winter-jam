@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://cgillxk0t8aku"]
+
+[ext_resource type="Script" uid="uid://byb6vldivnywj" path="res://Code/RecipeData.cs" id="1_cjeu6"]
+[ext_resource type="Resource" uid="uid://deab7jgryyiyt" path="res://Data/Spirit/Cocoa.tres" id="2_p5edx"]
+[ext_resource type="Resource" uid="uid://6u1rc7jlikp" path="res://Data/Mixer/ColaSoda.tres" id="3_lo3el"]
+[ext_resource type="Resource" uid="uid://b0lkpngl81tgt" path="res://Data/Extra/Marshmellow.tres" id="4_y3uqi"]
+
+[resource]
+script = ExtResource("1_cjeu6")
+DisplayName = "Fizzy Hot Cocoa"
+slot1 = ExtResource("2_p5edx")
+slot2 = ExtResource("3_lo3el")
+slot3 = ExtResource("4_y3uqi")
+metadata/_custom_type_script = "uid://byb6vldivnywj"

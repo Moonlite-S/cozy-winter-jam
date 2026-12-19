@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7kw6mcumtxyd"]
 
-[ext_resource type="Script" uid="uid://b3amilf2vyfd7" path="res://Ghost.cs" id="1_6attn"]
+[ext_resource type="Script" uid="uid://b3amilf2vyfd7" path="res://Code/Ghost.cs" id="1_6attn"]
 [ext_resource type="Texture2D" uid="uid://blreisednr48g" path="res://Assets/Cocktails/screenshot_20261215_201405-region.png" id="2_e3r4w"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e3r4w"]

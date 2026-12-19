@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://p222n530oa4v" path="res://Mixers/ColaSoda.tscn" id="6_pepxp"]
 [ext_resource type="PackedScene" uid="uid://b3luf8abdm7ar" path="res://Spirits/Spoke.tscn" id="7_pepxp"]
 [ext_resource type="Resource" uid="uid://cgc3xklyaw4lf" path="res://Data/Recipe/Paradise.tres" id="7_x1isp"]
+[ext_resource type="Resource" uid="uid://cgillxk0t8aku" path="res://Data/Recipe/FizzyHotCocoa.tres" id="8_k2v8y"]
 [ext_resource type="Script" uid="uid://dwpn6mp2q54g8" path="res://Code/Customer.cs" id="8_tiqg5"]
 [ext_resource type="PackedScene" uid="uid://b7kw6mcumtxyd" path="res://Scenes/ghost.tscn" id="9_xixg1"]
 [ext_resource type="PackedScene" uid="uid://bpi7ftxrq821b" path="res://Mixers/OrangeJuice.tscn" id="10_0olxm"]
@@ -136,16 +137,17 @@ offset_bottom = 651.0
 mouse_filter = 2
 color = Color(0.17716506, 0.09308847, 0.011578911, 1)
 
-[node name="Game Manager" type="Control" parent="." unique_id=756667588 node_paths=PackedStringArray("MixButton", "MixButtonUI")]
+[node name="Game Manager" type="Control" parent="." unique_id=756667588 node_paths=PackedStringArray("MixButton", "MixButtonUI", "Customer")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_0olxm")
-StartTime = 20.0
 MixButton = NodePath("Mix Button/TextureRect")
 MixButtonUI = NodePath("Mix Button")
-recipes = Array[Object]([ExtResource("3_tiqg5"), ExtResource("4_crm4c"), ExtResource("5_k2v8y"), ExtResource("6_gnwau"), ExtResource("7_x1isp")])
+recipes = Array[Object]([ExtResource("3_tiqg5"), ExtResource("4_crm4c"), ExtResource("5_k2v8y"), ExtResource("6_gnwau"), ExtResource("7_x1isp"), ExtResource("8_k2v8y")])
+Customer = NodePath("Customer")
+Money = 10
 metadata/_edit_lock_ = true
 
 [node name="Extras" type="Control" parent="Game Manager" unique_id=660280825]
@@ -257,16 +259,29 @@ scale = Vector2(0.5, 0.5)
 
 [node name="Timer" type="Timer" parent="Game Manager" unique_id=353613963]
 
-[node name="Timer UI" type="Label" parent="Game Manager" unique_id=517950898]
+[node name="Timer UI" type="Label" parent="Game Manager" unique_id=1762701479]
 z_index = 2
 layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Customer" type="Node" parent="Game Manager" unique_id=721454499 node_paths=PackedStringArray("meter")]
+script = ExtResource("8_tiqg5")
+DefaultPatience = 5
+meter = NodePath("Patience Meter")
+
+[node name="Ghost" parent="Game Manager/Customer" unique_id=1936965729 instance=ExtResource("9_xixg1")]
+position = Vector2(891, 555)
+
+[node name="Patience Meter" type="Label" parent="Game Manager/Customer" unique_id=517950898]
+z_index = 2
 offset_left = 9.0
 offset_top = 501.0
 offset_right = 599.0
 offset_bottom = 548.0
 resize_font_to_fit = true
 
-[node name="Customer Patience" type="Label" parent="Game Manager/Timer UI" unique_id=491503832]
+[node name="Customer Patience" type="Label" parent="Game Manager/Customer/Patience Meter" unique_id=491503832]
 z_index = 2
 layout_mode = 0
 offset_left = -2.0
@@ -276,11 +291,7 @@ offset_bottom = -2.0
 text = "Customer Patience:"
 resize_font_to_fit = true
 
-[node name="Customer" type="Node" parent="Game Manager" unique_id=721454499]
-script = ExtResource("8_tiqg5")
-
-[node name="Ghost" parent="Game Manager/Customer" unique_id=1936965729 instance=ExtResource("9_xixg1")]
-position = Vector2(891, 555)
+[node name="TimerCustomer" type="Timer" parent="Game Manager/Customer" unique_id=1174541825]
 
 [node name="Mix Button" type="CenterContainer" parent="Game Manager" unique_id=739970161]
 visible = false
