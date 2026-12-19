@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://xrfp7t154vrx"]
 
 [ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_2s2vi"]
-[ext_resource type="Texture2D" uid="uid://ctetm8gjaijoa" path="res://Assets/Mixers/screenshot_20261217_191406-region.png" id="2_2s2vi"]
 [ext_resource type="Resource" uid="uid://cfw7wk6qrvcqk" path="res://Data/Mixer/CranberryJuice.tres" id="2_qnqbt"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="3_2s2vi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nf1r"]
+atlas = ExtResource("3_2s2vi")
+region = Rect2(2150, 830, 230, 290)
 
 [node name="CranberryJuice" type="CenterContainer" unique_id=492302468 node_paths=PackedStringArray("Button")]
 anchors_preset = 8
@@ -23,4 +27,4 @@ Button = NodePath("TextureButton")
 [node name="TextureButton" type="TextureButton" parent="." unique_id=572694156]
 texture_filter = 1
 layout_mode = 2
-texture_normal = ExtResource("2_2s2vi")
+texture_normal = SubResource("AtlasTexture_5nf1r")

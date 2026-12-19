@@ -17,6 +17,8 @@ public partial class Item : Control
     [Export]
     public Color ChosenColor { get; set; } = new Color("8a3273");
 
+    private Tween scaleTween;
+
     // called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
@@ -29,6 +31,11 @@ public partial class Item : Control
             GD.Print($"Pressed {Name}");
             EmitSignal(SignalName.Clicked, this);
         };
+
+        Button.MouseEntered += () => ScaleTo(1.1f);
+        Button.MouseExited += () => ScaleTo(1f);
+        Button.ButtonDown += () => ScaleTo(0.95f);
+        Button.ButtonUp += () => ScaleTo(Button.IsHovered() ? 1.1f : 1f);
     }
 
     public void SetChosen(bool chosen)
@@ -53,5 +60,13 @@ public partial class Item : Control
         var mask = new Bitmap();
         mask.CreateFromImageAlpha(image, 0.1f);
         btn.TextureClickMask = mask;
+    }
+
+    private void ScaleTo(float amount)
+    {
+        Button.PivotOffset = Button.Size / 2;
+        scaleTween?.Kill();
+        scaleTween = CreateTween();
+        scaleTween.TweenProperty(Button, "scale", Vector2.One * amount, 0.1f);
     }
 }

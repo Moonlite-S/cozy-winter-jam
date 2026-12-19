@@ -3,10 +3,20 @@
 [ext_resource type="Script" uid="uid://byb6vldivnywj" path="res://Code/RecipeData.cs" id="1_hc0f8"]
 [ext_resource type="Resource" uid="uid://br754at8mdd14" path="res://Data/Spirit/Juso.tres" id="2_h38le"]
 [ext_resource type="Resource" uid="uid://c05shhibou7d1" path="res://Data/Mixer/LimeSoda.tres" id="3_2rngg"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="4_2rngg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6d6f1"]
+atlas = ExtResource("4_2rngg")
+region = Rect2(250, 120, 140, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0253"]
+atlas = ExtResource("4_2rngg")
+region = Rect2(1510, 1400, 180, 360)
 
 [resource]
 script = ExtResource("1_hc0f8")
 DisplayName = "Samurai"
 slot1 = ExtResource("2_h38le")
 slot2 = ExtResource("3_2rngg")
+sprites = Array[Texture2D]([SubResource("AtlasTexture_6d6f1"), SubResource("AtlasTexture_p0253")])
 metadata/_custom_type_script = "uid://byb6vldivnywj"

@@ -4,11 +4,25 @@
 [ext_resource type="Resource" uid="uid://dtekgtl2hn1f5" path="res://Data/Spirit/Spoke.tres" id="2_dlufq"]
 [ext_resource type="Resource" uid="uid://cfw7wk6qrvcqk" path="res://Data/Mixer/CranberryJuice.tres" id="3_nxwjg"]
 [ext_resource type="Resource" uid="uid://dnt1yqa1uws3k" path="res://Data/Extra/Ice.tres" id="4_ey8v0"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="5_nxwjg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5ff1"]
+atlas = ExtResource("5_nxwjg")
+region = Rect2(890, 120, 140, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fw3bu"]
+atlas = ExtResource("5_nxwjg")
+region = Rect2(2150, 830, 230, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghmu8"]
+atlas = ExtResource("5_nxwjg")
+region = Rect2(150, 1450, 420, 360)
 
 [resource]
 script = ExtResource("1_8xg6v")
 DisplayName = "Cherry Rocks"
 slot1 = ExtResource("2_dlufq")
 slot2 = ExtResource("3_nxwjg")
+sprites = Array[Texture2D]([SubResource("AtlasTexture_x5ff1"), SubResource("AtlasTexture_fw3bu"), SubResource("AtlasTexture_ghmu8")])
 slot3 = ExtResource("4_ey8v0")
 metadata/_custom_type_script = "uid://byb6vldivnywj"

@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_osrb3"]
 [ext_resource type="Resource" uid="uid://dnt1yqa1uws3k" path="res://Data/Extra/Ice.tres" id="2_osrb3"]
-[ext_resource type="Texture2D" uid="uid://mkbitbh4p63e" path="res://Assets/Extras/screenshot_20261217_191445-region.png" id="2_swlvo"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="3_swlvo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qo3d"]
+atlas = ExtResource("3_swlvo")
+region = Rect2(150, 1450, 420, 360)
 
 [node name="Ice" type="CenterContainer" unique_id=1672758164 node_paths=PackedStringArray("Button")]
 anchors_preset = -1
@@ -19,4 +23,4 @@ Button = NodePath("TextureButton")
 [node name="TextureButton" type="TextureButton" parent="." unique_id=995297787]
 texture_filter = 1
 layout_mode = 2
-texture_normal = ExtResource("2_swlvo")
+texture_normal = SubResource("AtlasTexture_6qo3d")

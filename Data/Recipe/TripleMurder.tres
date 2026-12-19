@@ -4,11 +4,25 @@
 [ext_resource type="Resource" uid="uid://cfw7wk6qrvcqk" path="res://Data/Mixer/CranberryJuice.tres" id="2_xpjok"]
 [ext_resource type="Resource" uid="uid://c7y3n4tfixky3" path="res://Data/Spirit/GhostLoyal.tres" id="3_m8gbq"]
 [ext_resource type="Resource" uid="uid://dnt1yqa1uws3k" path="res://Data/Extra/Ice.tres" id="4_yi2lc"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="5_m8gbq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4nsx"]
+atlas = ExtResource("5_m8gbq")
+region = Rect2(2150, 830, 230, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jd8r"]
+atlas = ExtResource("5_m8gbq")
+region = Rect2(2180, 120, 140, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8a20"]
+atlas = ExtResource("5_m8gbq")
+region = Rect2(150, 1450, 420, 360)
 
 [resource]
 script = ExtResource("1_rbe8q")
 DisplayName = "Triple Murder"
 slot1 = ExtResource("2_xpjok")
 slot2 = ExtResource("3_m8gbq")
+sprites = Array[Texture2D]([SubResource("AtlasTexture_s4nsx"), SubResource("AtlasTexture_1jd8r"), SubResource("AtlasTexture_k8a20")])
 slot3 = ExtResource("4_yi2lc")
 metadata/_custom_type_script = "uid://byb6vldivnywj"

@@ -1,14 +1,22 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://cgillxk0t8aku"]
 
-[ext_resource type="Script" uid="uid://byb6vldivnywj" path="res://Code/RecipeData.cs" id="1_cjeu6"]
-[ext_resource type="Resource" uid="uid://deab7jgryyiyt" path="res://Data/Spirit/Cocoa.tres" id="2_p5edx"]
-[ext_resource type="Resource" uid="uid://6u1rc7jlikp" path="res://Data/Mixer/ColaSoda.tres" id="3_lo3el"]
-[ext_resource type="Resource" uid="uid://b0lkpngl81tgt" path="res://Data/Extra/Marshmellow.tres" id="4_y3uqi"]
+[ext_resource type="Script" uid="uid://byb6vldivnywj" path="res://Code/RecipeData.cs" id="1_ftp77"]
+[ext_resource type="Resource" uid="uid://deab7jgryyiyt" path="res://Data/Spirit/Cocoa.tres" id="2_bopy6"]
+[ext_resource type="Resource" uid="uid://6u1rc7jlikp" path="res://Data/Mixer/ColaSoda.tres" id="3_61p1m"]
+[ext_resource type="Resource" uid="uid://b0lkpngl81tgt" path="res://Data/Extra/Marshmellow.tres" id="4_wmmt0"]
+[ext_resource type="Texture2D" uid="uid://b3lvpfwhrhpi3" path="res://Assets/Sprits/Coffee_Mug.png" id="5_ftp77"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="6_bopy6"]
+[ext_resource type="Texture2D" uid="uid://ch2pimva4l6kw" path="res://Assets/Extras/MarshyMells.png" id="7_m2mn2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8v0m"]
+atlas = ExtResource("6_bopy6")
+region = Rect2(1510, 120, 180, 360)
 
 [resource]
-script = ExtResource("1_cjeu6")
+script = ExtResource("1_ftp77")
 DisplayName = "Fizzy Hot Cocoa"
-slot1 = ExtResource("2_p5edx")
-slot2 = ExtResource("3_lo3el")
-slot3 = ExtResource("4_y3uqi")
+slot1 = ExtResource("2_bopy6")
+slot2 = ExtResource("3_61p1m")
+sprites = Array[Texture2D]([ExtResource("5_ftp77"), SubResource("AtlasTexture_l8v0m"), ExtResource("7_m2mn2")])
+slot3 = ExtResource("4_wmmt0")
 metadata/_custom_type_script = "uid://byb6vldivnywj"

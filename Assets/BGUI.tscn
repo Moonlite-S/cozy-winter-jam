@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c4maypd6lt65p"]
+
+[ext_resource type="Texture2D" uid="uid://d0bq85sm8ukeb" path="res://Assets/UI_Box.png" id="1_bya0l"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bya0l"]
+content_margin_left = 59.0
+content_margin_top = 49.0
+content_margin_right = 59.0
+content_margin_bottom = 49.0
+texture = ExtResource("1_bya0l")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
+[node name="NinePatchRect" type="PanelContainer" unique_id=388688438]
+texture_filter = 1
+offset_right = 1013.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_bya0l")

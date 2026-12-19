@@ -15,10 +15,16 @@ public partial class GameManager : Control
     public BaseButton MixButton { get; set; }
 
     [Export]
+    public Node2D MainNode { get; set; }
+
+    [Export]
     public Control MixButtonUI { get; set; }
 
     [Export]
     public RecipeData[] recipes { get; set; }
+
+    [Export]
+    public TextureRect UIBG { get; set; }
 
     [Export]
     public Customer Customer { get; set; }
@@ -31,16 +37,20 @@ public partial class GameManager : Control
     private Timer timer { get; set; }
     private Label timerUI { get; set; }
 
+    private Label moneyUI { get; set; }
+
     private Item[] items;
 
     private string[] Categories = ["Spirits", "Mixers", "Extras"];
 
-    // private float TimeRemaining => (float)(timer.TimeLeft / timer.WaitTime);
+    private Tween scaleTween;
 
     public override void _Ready()
     {
         timer = GetNode<Timer>("Timer");
         timerUI = GetNode<Label>("Timer UI");
+        moneyUI = GetNode<Label>("Money UI");
+        moneyUI.Text = $"{Money.ToString()}G";
 
         List<Item> temp_items = new List<Item>();
         foreach (string cate in Categories)
@@ -56,6 +66,12 @@ public partial class GameManager : Control
         timer.Timeout += OnTimeout;
         timer.OneShot = true;
         timer.Start(StartTime);
+
+        _CreateMask((TextureButton)MixButton);
+        MixButton.MouseEntered += () => ScaleTo(1.1f);
+        MixButton.MouseExited += () => ScaleTo(1f);
+        MixButton.ButtonDown += () => ScaleTo(0.95f);
+        MixButton.ButtonUp += () => ScaleTo(MixButton.IsHovered() ? 1.1f : 1f);
     }
 
     public override void _Process(double delta)
@@ -67,6 +83,27 @@ public partial class GameManager : Control
     {
         timer.Timeout -= OnTimeout;
         GD.Print("Time's up!");
+        GameOverScreen();
+    }
+
+    private static void _CreateMask(TextureButton btn)
+    {
+        Image image = btn.TextureNormal.GetImage();
+
+        if (image.IsCompressed())
+            image.Decompress();
+
+        var mask = new Bitmap();
+        mask.CreateFromImageAlpha(image, 0.1f);
+        btn.TextureClickMask = mask;
+    }
+
+    private void ScaleTo(float amount)
+    {
+        MixButton.PivotOffset = MixButton.Size / 2;
+        scaleTween?.Kill();
+        scaleTween = CreateTween();
+        scaleTween.TweenProperty(MixButton, "scale", Vector2.One * amount, 0.1f);
     }
 
     private void OnClicked(Item item)
@@ -96,6 +133,25 @@ public partial class GameManager : Control
         }
 
         MixButtonUI.Visible = (SpiritChosen && MixerChosen);
+    }
+
+    /// I DON'T HAVE TIME TO MAKE ANOTHER SCENE AHHHHHH
+    private void GameOverScreen()
+    {
+        var BG = new ColorRect();
+        BG.Color = Colors.Black;
+        BG.ZIndex = 50;
+
+        var MoneyEarned = new Label();
+        MoneyEarned.Text = $"You earned: {Money} Gold!\nNot enough to pay your debts! Play again?";
+
+        var ResetButton = new TextureButton();
+        ResetButton.TextureNormal = new PlaceholderTexture2D();
+        ResetButton.Size = new Vector2(200f, 100f);
+
+        MainNode.AddChild(BG);
+        MainNode.AddChild(MoneyEarned);
+        MainNode.AddChild(ResetButton);
     }
 
     /// <summary>
@@ -133,11 +189,36 @@ public partial class GameManager : Control
         (string recipe_name, bool result) = CheckRecipe();
 
         if (result && recipe_name.Equals(Customer.CurrentCustomer.ChosenRecipe.DisplayName))
+        {
             GD.Print($"CORRECT DRINK MIXED: {recipe_name}");
+            AddMoney(100);
+        }
         else if (result)
+        {
             GD.Print($"MIX DRINKED: {recipe_name}");
+            AddMoney(5);
+        }
         else
             GD.Print("NOT A VALID DRINK");
+
+        Customer.CustomerLeave();
+        Customer.CreateCustomer();
+        ClearChosenSelection();
+    }
+
+    private void AddMoney(int mon)
+    {
+        Money += mon;
+        moneyUI.Text = $"{Money.ToString()}G";
+    }
+
+    private void ClearChosenSelection()
+    {
+        ChosenItems.Clear();
+        foreach (Item it in items)
+            it.SetChosen(ChosenItems.Contains(it));
+
+        MixButtonUI.Visible = false;
     }
 
     private void OnCustomerTimeout(Customer cust)

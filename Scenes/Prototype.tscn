@@ -2,13 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://b5bo8gc7tdtwk" path="res://Assets/PlaceHolderMan_IdleV2.png" id="1_xixg1"]
 [ext_resource type="Script" uid="uid://dxasnxri1qgg5" path="res://Code/GameManager.cs" id="2_0olxm"]
+[ext_resource type="Script" uid="uid://cwimnrpvffv0i" path="res://Code/PlayerAnimatedSprite.cs" id="2_gnwau"]
 [ext_resource type="PackedScene" uid="uid://vwjfkso20d64" path="res://Extras/Ice.tscn" id="3_pepxp"]
 [ext_resource type="Resource" uid="uid://c2eiovnhaqym" path="res://Data/Recipe/BumDelight.tres" id="3_tiqg5"]
+[ext_resource type="Texture2D" uid="uid://cweanqadkof1s" path="res://Assets/Shelf.png" id="3_x1isp"]
 [ext_resource type="PackedScene" uid="uid://c76qx740bi5d2" path="res://Spirits/Cocoa.tscn" id="3_xixg1"]
 [ext_resource type="Resource" uid="uid://bcsjlcnm8wrai" path="res://Data/Recipe/Samurai.tres" id="4_crm4c"]
 [ext_resource type="PackedScene" uid="uid://pcm5fc4sl0yi" path="res://Spirits/Juso.tscn" id="4_ht214"]
 [ext_resource type="PackedScene" uid="uid://xrfp7t154vrx" path="res://Mixers/CranberryJuice.tscn" id="4_j6hlt"]
 [ext_resource type="PackedScene" uid="uid://cbxudw7irkb4i" path="res://Extras/Marshmellow.tscn" id="4_tiqg5"]
+[ext_resource type="Texture2D" uid="uid://bhtbl2f4c6lf4" path="res://Assets/counter.png" id="4_y6px3"]
 [ext_resource type="PackedScene" uid="uid://dspfwexhjtbda" path="res://Spirits/GhostLoyal.tscn" id="5_00le3"]
 [ext_resource type="PackedScene" uid="uid://bc6710csbi6n3" path="res://Mixers/LimeSoda.tscn" id="5_53iyf"]
 [ext_resource type="Resource" uid="uid://bxxj4wjkmwyi8" path="res://Data/Recipe/CherryRocks.tres" id="5_k2v8y"]
@@ -21,6 +24,7 @@
 [ext_resource type="Script" uid="uid://dwpn6mp2q54g8" path="res://Code/Customer.cs" id="8_tiqg5"]
 [ext_resource type="PackedScene" uid="uid://b7kw6mcumtxyd" path="res://Scenes/ghost.tscn" id="9_xixg1"]
 [ext_resource type="PackedScene" uid="uid://bpi7ftxrq821b" path="res://Mixers/OrangeJuice.tscn" id="10_0olxm"]
+[ext_resource type="Texture2D" uid="uid://ba47tejnthf56" path="res://Assets/Mix_Button.png" id="25_qst5p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sfvmy"]
 atlas = ExtResource("1_xixg1")
@@ -79,15 +83,6 @@ animations = [{
 "speed": 7.0
 }]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_tiqg5"]
-size = Vector2(200, 100)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7lld5"]
-size = Vector2(300, 100)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_08p6n"]
-size = Vector2(250, 100)
-
 [node name="Prototype" type="Node2D" unique_id=562749288]
 
 [node name="Player" type="Node2D" parent="." unique_id=85117645]
@@ -99,6 +94,7 @@ scale = Vector2(13.625, 13.625)
 sprite_frames = SubResource("SpriteFrames_41f5n")
 animation = &"Idle"
 frame_progress = 0.03469754
+script = ExtResource("2_gnwau")
 
 [node name="BG Stuff" type="Node" parent="." unique_id=636615501]
 
@@ -108,42 +104,47 @@ offset_top = -3.0517578e-05
 offset_right = 1153.0
 offset_bottom = 647.0
 mouse_filter = 2
-color = Color(0.1738737, 0.28370792, 0.3370775, 1)
+color = Color(0.2536556, 0.25879705, 0.3372549, 1)
+metadata/_edit_lock_ = true
 
-[node name="Shelf2" type="ColorRect" parent="BG Stuff" unique_id=1775704516]
+[node name="Shelf2" type="TextureRect" parent="BG Stuff" unique_id=2091774481]
 z_index = -1
-offset_left = -6.0
-offset_top = 325.0
-offset_right = 1160.0
-offset_bottom = 351.0
+offset_left = -74.0
+offset_top = -59.0
+offset_right = 1206.0
+offset_bottom = 1221.0
 mouse_filter = 2
-color = Color(0.17716506, 0.09308847, 0.011578911, 1)
+texture = ExtResource("3_x1isp")
+metadata/_edit_lock_ = true
 
-[node name="Shelf" type="ColorRect" parent="BG Stuff" unique_id=1710425581]
+[node name="Shelf3" type="TextureRect" parent="BG Stuff" unique_id=1787937574]
 z_index = -1
-offset_left = -5.0
-offset_top = 139.0
-offset_right = 1161.0
-offset_bottom = 165.0
+offset_left = -73.0
+offset_top = -219.0
+offset_right = 1207.0
+offset_bottom = 1061.0
 mouse_filter = 2
-color = Color(0.17716506, 0.09308847, 0.011578911, 1)
+texture = ExtResource("3_x1isp")
+metadata/_edit_lock_ = true
 
-[node name="Counter" type="ColorRect" parent="BG Stuff" unique_id=931111074]
-z_index = 1
-offset_left = -3.0
-offset_top = 439.0
-offset_right = 1154.0
-offset_bottom = 651.0
+[node name="Counter" type="TextureRect" parent="BG Stuff" unique_id=1560015835]
+offset_left = -68.0
+offset_top = -464.0
+offset_right = 1212.0
+offset_bottom = 816.0
 mouse_filter = 2
-color = Color(0.17716506, 0.09308847, 0.011578911, 1)
+texture = ExtResource("4_y6px3")
+metadata/_edit_lock_ = true
 
-[node name="Game Manager" type="Control" parent="." unique_id=756667588 node_paths=PackedStringArray("MixButton", "MixButtonUI", "Customer")]
+[node name="Game Manager" type="Control" parent="." unique_id=756667588 node_paths=PackedStringArray("MixButton", "MainNode", "MixButtonUI", "Customer")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_0olxm")
+StartTime = 5.0
 MixButton = NodePath("Mix Button/TextureRect")
+MainNode = NodePath("..")
 MixButtonUI = NodePath("Mix Button")
 recipes = Array[Object]([ExtResource("3_tiqg5"), ExtResource("4_crm4c"), ExtResource("5_k2v8y"), ExtResource("6_gnwau"), ExtResource("7_x1isp"), ExtResource("8_k2v8y")])
 Customer = NodePath("Customer")
@@ -157,23 +158,23 @@ offset_bottom = 40.0
 
 [node name="Ice" parent="Game Manager/Extras" unique_id=1672758164 instance=ExtResource("3_pepxp")]
 layout_mode = 1
-offset_left = 331.0
-offset_top = 354.0
-offset_right = 546.16
-offset_bottom = 559.4
+offset_left = 355.0
+offset_top = 317.00003
+offset_right = 767.16
+offset_bottom = 664.4
 grow_horizontal = 1
 grow_vertical = 1
-scale = Vector2(0.32, 0.32)
+scale = Vector2(0.24325484, 0.24325484)
 
 [node name="Marshmellow" parent="Game Manager/Extras" unique_id=356548384 instance=ExtResource("4_tiqg5")]
 layout_mode = 1
-offset_left = 380.00003
-offset_top = 282.0
-offset_right = 1012.16
-offset_bottom = 909.4
+offset_left = 438.00003
+offset_top = 263.0
+offset_right = 1070.16
+offset_bottom = 890.4
 grow_horizontal = 1
 grow_vertical = 1
-scale = Vector2(0.325, 0.325)
+scale = Vector2(0.26151675, 0.26151675)
 
 [node name="Mixers" type="Control" parent="Game Manager" unique_id=2033956133]
 anchors_preset = 0
@@ -182,80 +183,80 @@ offset_bottom = 40.0
 
 [node name="OrangeJuice" parent="Game Manager/Mixers" unique_id=492302468 instance=ExtResource("10_0olxm")]
 layout_mode = 1
-offset_left = 261.0
-offset_top = 169.0
-offset_right = 450.0
-offset_bottom = 470.0
-scale = Vector2(0.5, 0.5)
+offset_left = 319.99997
+offset_top = 159.0
+offset_right = 550.0
+offset_bottom = 460.0
+scale = Vector2(0.27336314, 0.27336314)
 
 [node name="CranberryJuice" parent="Game Manager/Mixers" unique_id=1374420801 instance=ExtResource("4_j6hlt")]
 layout_mode = 1
-offset_left = 362.0
-offset_top = 158.0
-offset_right = 592.0
-offset_bottom = 480.0
-scale = Vector2(0.5, 0.5)
+offset_left = 392.0
+offset_top = 153.00002
+offset_right = 622.0
+offset_bottom = 443.0
+scale = Vector2(0.29984972, 0.29984972)
 
 [node name="LimeSoda" parent="Game Manager/Mixers" unique_id=1682929424 instance=ExtResource("5_53iyf")]
 layout_mode = 1
-offset_left = 492.12
-offset_top = 125.0
-offset_right = 694.84
-offset_bottom = 538.48
+offset_left = 527.12006
+offset_top = 131.00002
+offset_right = 729.8401
+offset_bottom = 544.48
 grow_horizontal = 1
 grow_vertical = 1
+scale = Vector2(0.33093908, 0.33093908)
 
 [node name="ColaSoda" parent="Game Manager/Mixers" unique_id=1645400152 instance=ExtResource("6_pepxp")]
 layout_mode = 1
-offset_left = 604.12
-offset_top = 131.0
-offset_right = 761.84
-offset_bottom = 532.48
+offset_left = 618.12
+offset_top = 138.0
+offset_right = 794.84
+offset_bottom = 539.48
 grow_horizontal = 1
 grow_vertical = 1
+scale = Vector2(0.318128, 0.318128)
 
 [node name="Spirits" type="Control" parent="Game Manager" unique_id=1180415675]
 anchors_preset = 0
 
 [node name="Cocoa" parent="Game Manager/Spirits" unique_id=1656214561 instance=ExtResource("3_xixg1")]
 layout_mode = 0
-offset_left = 630.0
-offset_top = -16.0
-offset_right = 630.0
-offset_bottom = -16.0
-scale = Vector2(0.29, 0.29)
+offset_left = 612.00006
+offset_top = -15.0
+offset_right = 612.00006
+offset_bottom = -15.0
+scale = Vector2(0.24347672, 0.24347672)
 
 [node name="Juso" parent="Game Manager/Spirits" unique_id=1766565890 instance=ExtResource("4_ht214")]
 layout_mode = 0
-offset_left = 423.0
-offset_top = -6.0
-offset_right = 423.0
-offset_bottom = -6.0
-scale = Vector2(0.5, 0.5)
+offset_left = 490.0
+offset_top = -7.999999
+offset_right = 490.0
+offset_bottom = -7.999999
+scale = Vector2(0.3069062, 0.3069062)
 
 [node name="GhostLoyal" parent="Game Manager/Spirits" unique_id=1068919389 instance=ExtResource("5_00le3")]
 layout_mode = 0
-offset_left = 539.0
-offset_top = 22.0
-offset_right = 539.0
-offset_bottom = 22.0
-scale = Vector2(0.5, 0.5)
+offset_left = 565.0
+offset_right = 565.0
+scale = Vector2(0.28260735, 0.28260735)
 
 [node name="Bum" parent="Game Manager/Spirits" unique_id=1794273708 instance=ExtResource("6_53iyf")]
 layout_mode = 0
-offset_left = 327.0
-offset_top = -32.0
-offset_right = 327.0
-offset_bottom = -32.0
-scale = Vector2(0.5, 0.5)
+offset_left = 391.0
+offset_top = -10.0
+offset_right = 391.0
+offset_bottom = -10.0
+scale = Vector2(0.30083364, 0.29919642)
 
 [node name="Spoke" parent="Game Manager/Spirits" unique_id=1115667440 instance=ExtResource("7_pepxp")]
 layout_mode = 0
-offset_left = 247.0
-offset_top = -14.0
-offset_right = 247.0
-offset_bottom = -14.0
-scale = Vector2(0.5, 0.5)
+offset_left = 328.0
+offset_top = -2.0000005
+offset_right = 328.0
+offset_bottom = -2.0000005
+scale = Vector2(0.28474337, 0.28474337)
 
 [node name="Timer" type="Timer" parent="Game Manager" unique_id=353613963]
 
@@ -274,10 +275,10 @@ meter = NodePath("Patience Meter")
 
 [node name="Patience Meter" type="Label" parent="Game Manager/Customer" unique_id=517950898]
 z_index = 2
-offset_left = 9.0
-offset_top = 501.0
-offset_right = 599.0
-offset_bottom = 548.0
+offset_left = 42.0
+offset_top = 487.0
+offset_right = 632.0
+offset_bottom = 534.0
 resize_font_to_fit = true
 
 [node name="Customer Patience" type="Label" parent="Game Manager/Customer/Patience Meter" unique_id=491503832]
@@ -296,24 +297,22 @@ resize_font_to_fit = true
 visible = false
 z_index = 2
 layout_mode = 0
-offset_left = 510.0
-offset_top = 451.0
-offset_right = 707.0
-offset_bottom = 509.0
-
-[node name="Label" type="Label" parent="Game Manager/Mix Button" unique_id=1314325005]
-z_index = 2
-layout_mode = 2
-text = "Mix!"
-horizontal_alignment = 1
-resize_font_to_fit = true
-minimum_font_size = 60
+offset_left = 384.0
+offset_top = 418.0
+offset_right = 1065.1086
+offset_bottom = 1099.1086
+scale = Vector2(0.38466698, 0.38466698)
 
 [node name="TextureRect" type="TextureButton" parent="Game Manager/Mix Button" unique_id=1000888901]
-self_modulate = Color(1, 1, 1, 0.40392157)
 texture_filter = 1
 layout_mode = 2
-texture_normal = SubResource("PlaceholderTexture2D_tiqg5")
-texture_pressed = SubResource("PlaceholderTexture2D_7lld5")
-texture_hover = SubResource("PlaceholderTexture2D_08p6n")
+texture_normal = ExtResource("25_qst5p")
 stretch_mode = 3
+
+[node name="Money UI" type="Label" parent="Game Manager" unique_id=1899758295]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 54.0
+offset_right = 222.0
+offset_bottom = 118.0
+resize_font_to_fit = true

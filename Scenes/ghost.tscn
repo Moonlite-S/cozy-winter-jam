@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://b7kw6mcumtxyd"]
 
 [ext_resource type="Script" uid="uid://b3amilf2vyfd7" path="res://Code/Ghost.cs" id="1_6attn"]
-[ext_resource type="Texture2D" uid="uid://blreisednr48g" path="res://Assets/Cocktails/screenshot_20261215_201405-region.png" id="2_e3r4w"]
 [ext_resource type="Resource" uid="uid://c2eiovnhaqym" path="res://Data/Recipe/BumDelight.tres" id="2_st3at"]
 [ext_resource type="Resource" uid="uid://bcsjlcnm8wrai" path="res://Data/Recipe/Samurai.tres" id="3_7hbae"]
 [ext_resource type="Resource" uid="uid://bxxj4wjkmwyi8" path="res://Data/Recipe/CherryRocks.tres" id="4_xoekh"]
 [ext_resource type="Resource" uid="uid://dptr5vc3ufvdj" path="res://Data/Recipe/TripleMurder.tres" id="5_vdkt2"]
 [ext_resource type="Resource" uid="uid://cgc3xklyaw4lf" path="res://Data/Recipe/Paradise.tres" id="6_prwv0"]
 [ext_resource type="Resource" uid="uid://cgillxk0t8aku" path="res://Data/Recipe/FizzyHotCocoa.tres" id="7_ax0xk"]
+[ext_resource type="PackedScene" uid="uid://c4maypd6lt65p" path="res://Assets/BGUI.tscn" id="8_st3at"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_e3r4w"]
 load_path = "res://.godot/imported/GhostV2.png-dbd333fd22d89756e1738dee115f0423.ctex"
@@ -73,12 +73,14 @@ _data = {
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_e3r4w"]
 size = Vector2(50, 50)
 
-[node name="Ghost" type="Node2D" unique_id=1936965729 node_paths=PackedStringArray("sprite", "WantUI")]
+[node name="Ghost" type="Node2D" unique_id=1936965729 node_paths=PackedStringArray("sprite", "WantUI", "recipeUI", "label")]
 scale = Vector2(1.227, 1.227)
 script = ExtResource("1_6attn")
 sprite = NodePath("GhostV2")
-WantUI = NodePath("CustomerOrder/CenterContainer")
+WantUI = NodePath("CustomerOrder")
+recipeUI = NodePath("CustomerOrder/NinePatchRect/HBoxContainer")
 recipes = Array[Object]([ExtResource("2_st3at"), ExtResource("3_7hbae"), ExtResource("4_xoekh"), ExtResource("5_vdkt2"), ExtResource("6_prwv0"), ExtResource("7_ax0xk")])
+label = NodePath("CustomerOrder/Label")
 
 [node name="GhostV2" type="Sprite2D" parent="." unique_id=28352404]
 z_index = 2
@@ -102,28 +104,35 @@ offset_bottom = -217.60388
 [node name="Label" type="Label" parent="CustomerOrder" unique_id=1189768323]
 z_index = 2
 layout_mode = 0
-offset_left = 4.8899765
-offset_top = 8.149933
-offset_right = 280.3586
-offset_bottom = 57.864716
+offset_left = 28.524862
+offset_top = 11.40995
+offset_right = 244.53712
+offset_bottom = 34.40995
 text = "Wants:"
 horizontal_alignment = 1
 
+[node name="NinePatchRect" parent="CustomerOrder" unique_id=388688438 instance=ExtResource("8_st3at")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -313.7734
+offset_top = -33.414833
+offset_right = 20.238861
+offset_bottom = 259.9837
+grow_horizontal = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CustomerOrder/NinePatchRect" unique_id=948077560]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(26.63, 25.525)
+theme_override_constants/separation = 10
+
 [node name="TextureRect" type="TextureRect" parent="CustomerOrder" unique_id=1982853299]
+visible = false
 modulate = Color(1, 1, 1, 0.21960784)
 texture_filter = 1
 layout_mode = 0
 offset_right = 285.2486
 offset_bottom = 233.08882
 texture = SubResource("PlaceholderTexture2D_e3r4w")
-
-[node name="CenterContainer" type="CenterContainer" parent="CustomerOrder" unique_id=1413637070]
-layout_mode = 0
-offset_left = -0.81500244
-offset_top = 58.679657
-offset_right = 286.06357
-offset_bottom = 233.90384
-
-[node name="TextureRect" type="TextureRect" parent="CustomerOrder/CenterContainer" unique_id=1479128211]
-layout_mode = 2
-texture = ExtResource("2_e3r4w")

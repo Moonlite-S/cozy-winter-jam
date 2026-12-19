@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://bpi7ftxrq821b"]
 
-[ext_resource type="Texture2D" uid="uid://2pf0c6msayd0" path="res://Assets/Mixers/screenshot_20261217_191358-region.png" id="1_02p46"]
 [ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_loh3h"]
 [ext_resource type="Resource" uid="uid://cv32c3aktkhsv" path="res://Data/Mixer/OrangeJuice.tres" id="2_loh3h"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="3_loh3h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8titl"]
+atlas = ExtResource("3_loh3h")
+region = Rect2(1510, 830, 230, 290)
 
 [node name="OrangeJuice" type="CenterContainer" unique_id=492302468 node_paths=PackedStringArray("Button")]
 anchors_preset = 8
@@ -23,4 +27,4 @@ Button = NodePath("TextureButton")
 [node name="TextureButton" type="TextureButton" parent="." unique_id=572694156]
 texture_filter = 1
 layout_mode = 2
-texture_normal = ExtResource("1_02p46")
+texture_normal = SubResource("AtlasTexture_8titl")

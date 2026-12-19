@@ -4,11 +4,25 @@
 [ext_resource type="Resource" uid="uid://csat17rxc1pel" path="res://Data/Spirit/Bum.tres" id="2_tjk1a"]
 [ext_resource type="Resource" uid="uid://cv32c3aktkhsv" path="res://Data/Mixer/OrangeJuice.tres" id="3_quigl"]
 [ext_resource type="Resource" uid="uid://dnt1yqa1uws3k" path="res://Data/Extra/Ice.tres" id="4_x5ff1"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="5_quigl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr467"]
+atlas = ExtResource("5_quigl")
+region = Rect2(220, 750, 200, 370)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ob3ra"]
+atlas = ExtResource("5_quigl")
+region = Rect2(1510, 830, 230, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kiyvq"]
+atlas = ExtResource("5_quigl")
+region = Rect2(150, 1450, 420, 360)
 
 [resource]
 script = ExtResource("1_h4cjh")
 DisplayName = "Bum Delight"
 slot1 = ExtResource("2_tjk1a")
 slot2 = ExtResource("3_quigl")
+sprites = Array[Texture2D]([SubResource("AtlasTexture_yr467"), SubResource("AtlasTexture_ob3ra"), SubResource("AtlasTexture_kiyvq")])
 slot3 = ExtResource("4_x5ff1")
 metadata/_custom_type_script = "uid://byb6vldivnywj"

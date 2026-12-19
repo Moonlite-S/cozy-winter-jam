@@ -3,12 +3,20 @@
 [ext_resource type="Script" uid="uid://byb6vldivnywj" path="res://Code/RecipeData.cs" id="1_0lvmx"]
 [ext_resource type="Resource" uid="uid://dtekgtl2hn1f5" path="res://Data/Spirit/Spoke.tres" id="2_hoxie"]
 [ext_resource type="Resource" uid="uid://c05shhibou7d1" path="res://Data/Mixer/LimeSoda.tres" id="3_6d6f1"]
-[ext_resource type="Resource" uid="uid://dnt1yqa1uws3k" path="res://Data/Extra/Ice.tres" id="4_p0253"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="4_hoxie"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61p1m"]
+atlas = ExtResource("4_hoxie")
+region = Rect2(890, 120, 140, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmmt0"]
+atlas = ExtResource("4_hoxie")
+region = Rect2(1510, 1400, 180, 360)
 
 [resource]
 script = ExtResource("1_0lvmx")
 DisplayName = "Paradise"
 slot1 = ExtResource("2_hoxie")
 slot2 = ExtResource("3_6d6f1")
-slot3Optional = ExtResource("4_p0253")
+sprites = Array[Texture2D]([SubResource("AtlasTexture_61p1m"), SubResource("AtlasTexture_wmmt0")])
 metadata/_custom_type_script = "uid://byb6vldivnywj"

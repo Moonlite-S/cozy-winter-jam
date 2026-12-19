@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://p222n530oa4v"]
 
 [ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_7hffv"]
-[ext_resource type="Texture2D" uid="uid://cy3lc4ixptsjb" path="res://Assets/Mixers/screenshot_20261217_191409-region.png" id="2_7hffv"]
 [ext_resource type="Resource" uid="uid://6u1rc7jlikp" path="res://Data/Mixer/ColaSoda.tres" id="2_kocsr"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="3_7hffv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ughx0"]
+atlas = ExtResource("3_7hffv")
+region = Rect2(1510, 120, 180, 360)
 
 [node name="ColaSoda" type="CenterContainer" unique_id=492302468 node_paths=PackedStringArray("Button")]
 anchors_preset = -1
@@ -23,4 +27,4 @@ Button = NodePath("TextureButton")
 [node name="TextureButton" type="TextureButton" parent="." unique_id=572694156]
 texture_filter = 1
 layout_mode = 2
-texture_normal = ExtResource("2_7hffv")
+texture_normal = SubResource("AtlasTexture_ughx0")

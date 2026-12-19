@@ -35,16 +35,13 @@ public partial class Customer : Node
     [Signal]
     public delegate void OutOfTimeEventHandler(Customer cust);
 
-    [Signal]
-    public delegate void DrinkDeliveredEventHandler();
-
     [Export]
     public Label meter { get; set; }
 
     public Ghost CurrentCustomer { get; set; }
 
     private Timer timer { get; set; }
-    private int maxMoneyOffered { get; set; }
+    private int maxMoneyOffered { get; set; } // Unused in the end...
 
     private float TimeRemaining => (float)(timer.TimeLeft / timer.WaitTime);
 
@@ -73,13 +70,14 @@ public partial class Customer : Node
         OnCustomerSpawn();
 
         AddChild(CurrentCustomer);
+        CurrentCustomer.Enter();
     }
 
     public void CustomerLeave()
     {
         GD.Print("leaving");
         timer.Timeout -= OnTimeout;
-        CurrentCustomer.QueueFree();
+        CurrentCustomer.Leave();
     }
 
     private void OnCustomerSpawn()
@@ -95,11 +93,6 @@ public partial class Customer : Node
         CustomerLeave();
 
         EmitSignal(SignalName.OutOfTime, this);
-    }
-
-    private void OnDrinkDelivered()
-    {
-        EmitSignal(SignalName.DrinkDelivered);
     }
 
     private void DrawProgress(Label timerUI)

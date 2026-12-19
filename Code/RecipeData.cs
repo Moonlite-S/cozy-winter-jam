@@ -30,6 +30,9 @@ public partial class RecipeData : Resource
     public DrinkItemData slot2 { get; set; } = null!;
 
     [Export]
+    public Texture2D[] sprites { get; set; } = null!; // Used in Ghost's ShowRecipeUI()
+
+    [Export]
     public DrinkItemData? slot3 { get; set; }
 
     /// <summary>

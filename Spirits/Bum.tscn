@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://ccli361h24rgs"]
 
-[ext_resource type="Texture2D" uid="uid://bed1tp7qixr84" path="res://Assets/Sprits/screenshot_20261215_205001-region.png" id="1_ewalr"]
 [ext_resource type="Script" uid="uid://eey4hh167845" path="res://Code/Item.cs" id="1_nsn1r"]
 [ext_resource type="Resource" uid="uid://csat17rxc1pel" path="res://Data/Spirit/Bum.tres" id="2_n067w"]
+[ext_resource type="Texture2D" uid="uid://brxrvceoql261" path="res://Assets/Drinks.png" id="3_n067w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4po4"]
+atlas = ExtResource("3_n067w")
+region = Rect2(220, 750, 200, 370)
 
 [node name="Bum" type="Control" unique_id=1794273708 node_paths=PackedStringArray("Button")]
 layout_mode = 3
@@ -15,4 +19,4 @@ Button = NodePath("TextureButton")
 layout_mode = 0
 offset_right = 145.0
 offset_bottom = 364.0
-texture_normal = ExtResource("1_ewalr")
+texture_normal = SubResource("AtlasTexture_j4po4")
